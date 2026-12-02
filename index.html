@@ -65,6 +65,16 @@ h3{font-size:13px;margin:0 0 10px;color:var(--mut);text-transform:uppercase;lett
 .rx span{color:var(--c,var(--acc2));font-size:15px;font-weight:600}
 .mini{background:none;border:1px solid var(--line);color:var(--mut);font-size:12px;font-weight:600;padding:6px 10px;border-radius:10px;margin-left:8px}
 .oc{display:flex;gap:8px;margin-top:10px}
+.pyr{margin-top:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pyr .ph{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin:8px 0 4px}
+.pyr .ph:first-child{margin-top:0}
+.pyr .pr{display:flex;justify-content:space-between;font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-size:15px;padding:3px 0}
+.pyr .pr b{font-weight:600}
+.pyr .pr span{color:var(--c,var(--acc2));font-weight:600}
+.pyr .pr.top{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin:4px 0;padding:6px 0}
+.pyr .pr.top span{color:var(--acc2)}
+.topin{flex:1.2;padding:10px 12px;font-size:16px}
+.ocb.save{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#140a05;border:0}
 .ocb{flex:1;padding:11px 0;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-weight:700;font-size:14px}
 .ocb.ok.on{background:rgba(61,220,151,.15);border-color:#1d4a37;color:var(--legs)}
 .ocb.ko.on{background:rgba(255,90,95,.12);border-color:#4a1d25;color:var(--pull)}
@@ -239,6 +249,7 @@ function norm(s) {
   if (!Array.isArray(out.bw) || !out.bw.length) out.bw = d.bw;
   out.done = out.done || {}; out.chk = out.chk || {};
   out.out = (s.out && typeof s.out === 'object') ? s.out : {};
+  out.top = (s.top && typeof s.top === 'object') ? s.top : {};
   if (!(s.v >= 2)) { // mise à jour v2 : squat 1RM 100 kg, muscle-up propre à +1,25 kg
     const t = todayISO();
     out.rec.squat = out.rec.squat.concat([{ d: t, kg: 100, reps: 1, rir: 0 }]);
@@ -319,6 +330,75 @@ function tm(k, date) {
 }
 const e1rmAdded = k => { const x = tm(k); return x ? x.e - x.bw : null; };
 
+/* ---- Pyramides (vendredi, samedi, dimanche) à partir du 4 déc. 2026 ---- */
+const PYR_START = '2026-12-04';
+const isPyrDay = date => date >= PYR_START && [5, 6, 0].includes(parse(date).getDay());
+const JUMP = { dips: 2.5, tractions: 1.25, squat: 2.5 };
+// base = meilleur 1RM estimé des 4 dernières semaines (une mauvaise journée ne fait pas baisser le programme)
+function pyrBase(k, date) {
+  const bw = LIFTS[k].bw ? curBW() : 0, from = addDays(date, -28);
+  const recs = sorted((S.rec[k] || []).filter(r => r.d < date));
+  if (!recs.length) return null;
+  const last = recs[recs.length - 1];
+  let e = recE(k, last, bw) + wins(k, last.d, date) * STEP[k] * REF;
+  recs.forEach(r => { if (r.d >= from) e = Math.max(e, recE(k, r, bw)); });
+  return { e, bw, top: Math.max(0, rnd(k, e - bw)) };
+}
+function pyrItem(k, mode, w, date) {
+  const b = pyrBase(k, date), L = LIFTS[k];
+  const nm = { dips: 'Dips lestés', tractions: 'Tractions lestées', squat: 'Squat barre' }[k];
+  if (!b) return { n: nm + ' — pyramide', d: 'Entre d’abord un record pour ce mouvement.', rec: k };
+  const bar = L.bw ? 0 : 20;
+  const ld = add => L.bw ? (add <= 0 ? 'PDC' : '+' + fmt(add) + ' kg') : fmt(Math.max(bar, add)) + ' kg';
+  const upF = L.bw ? [[5, .3], [3, .5], [2, .7], [1, .82], [1, .9], [1, .95]] : [[5, .5], [3, .65], [2, .75], [1, .85], [1, .9], [1, .95]];
+  const ups = (pairs, top) => { const o = []; let prev = null; pairs.forEach(([r, f]) => { const a = Math.max(L.bw ? 0 : bar, rnd(k, top * f)); if (a !== prev) o.push({ r, a }); prev = a; }); return o; };
+  const downs = (pairs, topAdd) => pairs.map(([r, f]) => ({ r, a: Math.max(L.bw ? 0 : bar, rnd(k, (topAdd + b.bw) * f - b.bw)) }));
+  const got = (S.top[date] || {})[k];
+  const it = { n: nm + (mode === 'max' ? ' — pyramide MAX' : ' — pyramide légère'), k, pyr: mode, rec: mode === 'max' ? null : k, c: L.c, got };
+  if (mode === 'max') {
+    const topAdd = got !== undefined ? +got : b.top;
+    it.up = ups(upF, b.top);
+    it.topTxt = { r: 1, txt: ld(b.top), tag: 'puis +' + fmt(JUMP[k]) + ' kg tant que c’est propre' };
+    it.down = downs([[2, .95], [3, .88], [5, .78], [8, .68]], topAdd);
+    it.d = 'Repos 3–4 min sur les reps lourdes. Arrête-toi à la dernière rep propre : on ne rate pas, on ne triche pas.' + (k === 'squat' ? ' Règle les barres de sécurité.' : '') + (got !== undefined ? '' : ' La descente se recalcule quand tu entres ta max du jour.');
+    it.rx = { b: 'Pyramide max', s: 'vise ' + ld(b.top) + ' et plus' };
+  } else {
+    const f = isDeload(w) ? .8 : .9, lt = rnd(k, b.top * f);
+    it.up = ups(L.bw ? [[5, .3], [3, .5], [2, .7]] : [[5, .5], [3, .65], [2, .75]], b.top);
+    it.topTxt = { r: 1, txt: ld(lt), tag: 'avec 1–2 reps de marge' };
+    it.down = isDeload(w) ? downs([[5, .7]], b.top) : downs([[3, .85], [5, .78], [8, .68]], b.top);
+    it.d = isDeload(w) ? 'Deload : pyramide courte et légère, rien de dur.' : 'Pyramide sans forcer : tu montes à ~90 % de ta max, jamais à l’échec.';
+    it.rx = { b: 'Pyramide légère', s: 'haut : ' + ld(lt) };
+  }
+  it.ld = ld;
+  return it;
+}
+function pyrSession(dow, w, date) {
+  const ORD = { 5: ['dips', 'squat', 'tractions'], 6: ['tractions', 'dips', 'squat'], 0: ['squat', 'dips', 'tractions'] }[dow];
+  const SH = { dips: 'Dips', tractions: 'Tractions', squat: 'Squat' };
+  const dl = isDeload(w);
+  const items = ORD.map((k, j) => pyrItem(k, j === 0 && !dl ? 'max' : 'light', w, date));
+  const acc = {
+    5: [{ n: 'Développé incliné haltères', rx: { b: '3 × 8', s: '' } }, { n: 'Extension triceps poulie', rx: { b: '3 × 10', s: '' } }],
+    6: [{ n: 'Rowing barre', rx: { b: '3 × 8', s: '' } }, { n: 'Curl incliné', rx: { b: '3 × 8', s: '' } }, { n: 'Face pulls', rx: { b: '3 × 12', s: '' } }],
+    0: [{ n: 'Élévations latérales', rx: { b: '3 × 12', s: '' } }, { n: 'Mollets', rx: { b: '4 × 12–15', s: '' } }, { n: 'Abdos', rx: { b: '3 séries', s: '' } }]
+  }[dow];
+  return {
+    t: dl ? 'Pyramides légères (deload)' : SH[ORD[0]] + ' MAX + ' + SH[ORD[1]] + ' & ' + SH[ORD[2]],
+    place: '🏋️ Salle', c: { 5: 'var(--push)', 6: 'var(--pull)', 0: 'var(--legs)' }[dow], pyrDay: true,
+    note: dl ? '' : 'Pyramide MAX en premier : tu montes jusqu’à ta meilleure rep propre du jour, tu l’entres dans l’appli, puis tu redescends. Les deux autres mouvements en pyramide légère.',
+    items: items.concat(acc)
+  };
+}
+function pyrHTML(it) {
+  let h = `<div class="pyr" style="--c:${it.c}"><div class="ph">↗ Montée</div>`;
+  it.up.forEach(x => h += `<div class="pr"><b>${x.r} ×</b><span>${esc(it.ld(x.a))}</span></div>`);
+  h += `<div class="pr top"><b>${it.topTxt.r} × ${esc(it.topTxt.txt)}</b><span style="font-size:12px;text-align:right;max-width:55%">${esc(it.topTxt.tag)}</span></div>`;
+  h += `<div class="ph">↘ Descente${it.pyr === 'max' ? (it.got !== undefined ? ' (depuis ta max du jour)' : ' (prévue)') : ''}</div>`;
+  it.down.forEach(x => h += `<div class="pr"><b>${x.r} ×</b><span>${esc(it.ld(x.a))}</span></div>`);
+  return h + `</div>`;
+}
+
 function weekOf(date) { return Math.floor(dd(S.start, date) / 7) + 1; }
 const clampW = w => Math.max(1, Math.min(12, w));
 function phaseName(w) { return w <= 3 ? 'Construction' : (w === 4 || w === 8) ? 'Deload' : w <= 7 ? 'Force' : w <= 11 ? 'Intensification' : 'Test'; }
@@ -328,6 +408,7 @@ const isDeload = w => w === 4 || w === 8;
 const TEST_W = { 5: 3, 9: 2, 12: 1 };
 function isTestDay(date) {
   const w = weekOf(date), d = parse(date).getDay();
+  if (date >= PYR_START) return !!TEST_W[w] && d === 3;
   return !!TEST_W[w] && (d === 3 || d === 5 || d === 6 || (w === 12 && d === 0));
 }
 
@@ -370,6 +451,7 @@ function skill(k) {
 }
 
 function session(dow, w, date) {
+  if (isPyrDay(date)) return pyrSession(dow, w, date);
   const P = (k, kind) => ({ main: true, k, kind, rx: prescribe(k, kind, w, date) });
   switch (dow) {
     case 1: {
@@ -406,9 +488,14 @@ function session(dow, w, date) {
       t: 'Full body fun', place: '🏋️ Salle', c: 'var(--acc)', note: 'Séance plaisir : le muscle-up en premier tant que tu es frais, puis un peu de tout sans aller à l’échec.', items: [
         Object.assign({ n: 'Muscle-up lesté', d: 'Singles propres, repos 3 min. Si tu dois kipper fort ou qu’une rep est sale, c’est « Raté » : on garde la charge.' }, P('mu', 'mu')),
         { n: 'Muscle-up PDC enchaînés', d: 'Explosifs et propres, arrête 1 rep avant que ça se dégrade.', rx: { b: '3 × 2–3', s: '' } },
-        Object.assign({ n: 'Tractions lestées — volume' }, P('tractions', 'vol')),
-        Object.assign({ n: 'Dips lestés — volume léger' }, P('dips', 'light')),
-        Object.assign({ n: 'Squat barre — volume', d: 'Plus léger que vendredi, descente contrôlée.' }, P('squat', 'sqvol')),
+        ...(date >= PYR_START ? [
+          { n: 'Pistol squat', d: 'Lent et contrôlé, lesté seulement si le PDC est parfait.', rx: { b: '3 × 4/jambe', s: '' } },
+          { n: 'Développé épaules', rx: { b: '3 × 8', s: '' } }
+        ] : [
+          Object.assign({ n: 'Tractions lestées — volume' }, P('tractions', 'vol')),
+          Object.assign({ n: 'Dips lestés — volume léger' }, P('dips', 'light')),
+          Object.assign({ n: 'Squat barre — volume', d: 'Plus léger que vendredi, descente contrôlée.' }, P('squat', 'sqvol'))
+        ]),
         { n: 'Circuit fun ou freestyle', d: '3 tours : 5 tractions explosives · 8 dips · 10 squats sautés · 15 s de L-sit. Ou 10 min de freestyle : handstand, combos à la barre, ce qui te fait plaisir.', rx: { b: '3 tours / 10 min', s: '' } }
       ]
     };
@@ -508,8 +595,13 @@ function renderToday() {
     s.items.forEach((it, i) => {
       const on = chk.includes(i);
       h += `<div class="ex${on ? ' done' : ''}"><button class="chk${on ? ' on' : ''}" data-i="${i}" aria-label="Fait"></button><div class="exb"><div class="exn">${esc(it.n)}</div>${it.d ? `<div class="exd">${esc(it.d)}</div>` : ''}`;
-      if (it.rx) h += `<div class="rx"><b>${esc(it.rx.b)}</b>${it.rx.s ? `<span>${esc(it.rx.s)}</span>` : ''}</div>`;
+      if (it.pyr && it.up) h += pyrHTML(it);
+      else if (it.rx) h += `<div class="rx"><b>${esc(it.rx.b)}</b>${it.rx.s ? `<span>${esc(it.rx.s)}</span>` : ''}</div>`;
       if (it.rx2) h += ` <div class="rx"><b>${esc(it.rx2.b)}</b>${it.rx2.s ? `<span>${esc(it.rx2.s)}</span>` : ''}</div>`;
+      if (it.pyr === 'max' && it.up && viewDate <= todayISO()) {
+        h += `<div class="oc"><input class="topin" type="number" inputmode="decimal" step="0.25" id="top-${i}" placeholder="${LIFTS[it.k].bw ? 'lest' : 'barre'} en kg" value="${it.got !== undefined ? it.got : ''}"><button class="ocb save" data-topsave="${i}">${it.got !== undefined ? 'Modifier' : 'Ma max du jour'}</button></div>`;
+        h += `<div class="exd" style="margin-top:8px">${it.got !== undefined ? 'Max du jour : ' + esc(it.ld(+it.got)) + ' × 1 ✓ La descente et les prochaines pyramides sont recalculées.' : 'Entre la charge de ta meilleure rep propre : elle devient ton nouveau record et la descente se calcule dessus.'}</div>`;
+      }
       const rk = it.main ? it.k : it.rec;
       if (rk) h += `<button class="mini" data-rec="${rk}">＋ Record</button>`;
       if (it.main && (it.kind === 'force' || it.kind === 'mu') && !it.rx.test && w >= 1 && w <= 11 && !isDeload(w) && viewDate <= todayISO()) {
@@ -536,6 +628,15 @@ function renderToday() {
     persist(); render();
   });
   document.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => openRec(b.dataset.rec));
+  document.querySelectorAll('[data-topsave]').forEach(b => b.onclick = () => {
+    const idx = +b.dataset.topsave, it = s.items[idx], v = parseFloat(String($('#top-' + idx).value).replace(',', '.'));
+    if (isNaN(v) || v < 0 || v > 400) return toast('Entre une charge valide');
+    const day = Object.assign({}, S.top[viewDate] || {}); day[it.k] = v; S.top[viewDate] = day;
+    S.rec[it.k] = S.rec[it.k].filter(r => !(r.d === viewDate && r.src === 'pyr'));
+    S.rec[it.k].push({ d: viewDate, kg: v, reps: 1, rir: 0, src: 'pyr' });
+    const a = (S.chk[viewDate] || []).slice(); if (!a.includes(idx)) a.push(idx); S.chk[viewDate] = a;
+    persist(); toast('Max enregistrée 💪 Descente recalculée'); render();
+  });
   document.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => {
     const idx = +b.dataset.oc, it = s.items[idx], v = +b.dataset.v, day = Object.assign({}, S.out[viewDate] || {});
     if (day[it.k] && day[it.k].ok === v) delete day[it.k];
@@ -608,7 +709,7 @@ function renderProg() {
     s.items.forEach(it => { h += `<div class="pex"><span>${esc(it.n)}</span><span class="r">${it.rx ? esc(it.rx.b) : ''}${it.rx && it.rx.s ? `<em>${esc(it.rx.s)}</em>` : ''}${it.rx2 ? `<em>+ ${esc(it.rx2.b)} ${esc(it.rx2.s)}</em>` : ''}</span></div>`; });
     h += `</div></details>`;
   }
-  h += `<div class="card small muted" style="line-height:1.6"><b style="color:var(--txt)">Comment les charges s'adaptent</b><br>Tout part de ton 1RM estimé (ton dernier record).<br>• Séance force « Réussi » → +1,25 kg la semaine suivante (dips, tractions, muscle-up), +2,5 kg au squat.<br>• « Raté » → la semaine suivante reste sur la même base.<br>• Nouveau record dans Records, quand tu veux → tout le programme se recale dessus.<br>Les semaines à venir affichent ta base actuelle : elles montent au fur et à mesure que tu valides. En phase Force, les séries montent (5 → 6 → 7) pendant que les reps baissent.</div>`;
+  h += `<div class="card small muted" style="line-height:1.6"><b style="color:var(--txt)">Comment les charges s'adaptent</b><br><b style="color:var(--txt)">Vendredi, samedi, dimanche (dès le 4 déc.)</b> : pyramides. Un mouvement en MAX par jour (vendredi dips, samedi tractions, dimanche squat) : tu montes jusqu'à ta meilleure rep propre, tu l'entres dans l'appli, puis tu redescends en ajoutant des reps. Les deux autres en pyramide légère (~90 %). Les pyramides partent de ton meilleur 1RM estimé des 4 dernières semaines, donc une mauvaise journée ne fait pas baisser le programme.<br><b style="color:var(--txt)">Muscle-up lesté (mercredi)</b> : tout part de ton dernier record.<br>• Séance force « Réussi » → +1,25 kg la semaine suivante (dips, tractions, muscle-up), +2,5 kg au squat.<br>• « Raté » → la semaine suivante reste sur la même base.<br>• Nouveau record dans Records, quand tu veux → tout le programme se recale dessus.<br>Les semaines à venir affichent ta base actuelle : elles montent au fur et à mesure que tu valides. En phase Force, les séries montent (5 → 6 → 7) pendant que les reps baissent.</div>`;
   $('#view').innerHTML = h;
   document.querySelectorAll('.chip[data-w]').forEach(b => b.onclick = () => { progWeek = +b.dataset.w; render(); });
 }
@@ -618,17 +719,23 @@ function keyDatesHTML() {
   const tst = w => 'S' + w + ' · muscle-up mer. ' + day(w, 2) + ' · dips + squat ven. ' + day(w, 4) + ' · tractions sam. ' + day(w, 5);
   const rows = [
     ['💤', 'Deload 1', 'S4 · ' + wk(4), '#7fa6ff'],
-    ['🏆', 'Test 3RM', tst(5), 'var(--acc2)'],
+    ['🏆', 'Test muscle-up 1RM', 'S5 · mer. ' + day(5, 2), 'var(--acc2)'],
     ['💤', 'Deload 2', 'S8 · ' + wk(8), '#7fa6ff'],
-    ['🏆', 'Test 2RM', tst(9), 'var(--acc2)'],
-    ['🏆', 'Test final 1RM', 'S12 · muscle-up mer. ' + day(12, 2) + ' · dips ven. ' + day(12, 4) + ' · tractions sam. ' + day(12, 5) + ' · squat dim. ' + day(12, 6), 'var(--acc2)']
+    ['🏆', 'Test muscle-up 1RM', 'S9 · mer. ' + day(9, 2), 'var(--acc2)'],
+    ['🏆', 'Test muscle-up 1RM', 'S12 · mer. ' + day(12, 2), 'var(--acc2)'],
+    ['🔺', 'Pyramides MAX', 'Chaque semaine : dips le vendredi, tractions le samedi, squat le dimanche', 'var(--acc)']
   ];
   let h = `<div class="card"><h3>Dates clés du cycle</h3>`;
   rows.forEach(([ic, t, d, c]) => { h += `<div class="row" style="padding:9px 0;border-top:1px solid var(--line);align-items:flex-start"><span style="font-size:18px;width:26px">${ic}</span><div><b style="color:${c}">${t}</b><div class="small muted" style="margin-top:2px;line-height:1.4">${d}</div></div></div>`; });
-  h += `<p class="small muted" style="line-height:1.5;margin:10px 0 0">Le muscle-up se teste toujours en 1RM. Après chaque test, entre ton PR dans Records (réserve « Échec ») : les charges des semaines suivantes se recalent dessus.</p></div>`;
+  h += `<p class="small muted" style="line-height:1.5;margin:10px 0 0">Dips, tractions et squat se testent maintenant chaque semaine avec la pyramide MAX. Pendant les deloads, tout passe en pyramide légère.</p></div>`;
   return h;
 }
 function phaseInfo(w) {
+  const wd = addDays(S.start, (w - 1) * 7 + 4);
+  if (wd >= PYR_START) {
+    if (isDeload(w)) return 'Deload : toutes les pyramides en version légère (~80 %), rien de dur. Tu dois ressortir avec l’envie de charger lourd.';
+    return 'Mercredi : muscle-up lesté' + (TEST_W[w] ? ' (test 1RM 🏆)' : '') + '. Vendredi dips MAX, samedi tractions MAX, dimanche squat MAX : chaque max propre que tu entres devient ton nouveau record.';
+  }
   if (w <= 3) return 'Mouvements principaux en 5 × 3 avec 1–2 reps en réserve. Chaque séance force réussie = +1,25 kg la semaine suivante (+2,5 kg au squat).';
   if (isDeload(w)) return 'Deload : −30 à 40 % de séries et charges un peu plus légères. Pas de validation cette semaine : tu dois ressortir avec l’envie de charger lourd.';
   if (w === 5) return 'Début du bloc Force avec les tests 3RM : muscle-up mercredi, dips + squat vendredi, tractions samedi. Tes PR recalent toutes les charges.';
