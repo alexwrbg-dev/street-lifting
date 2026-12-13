@@ -249,13 +249,13 @@ function defaultStart() {
 function defState() {
   const t = todayISO();
   return {
-    v: 2, start: defaultStart(),
+    v: 3, start: defaultStart(),
     bw: [{ d: t, kg: BW_START }],
     rec: {
       dips: [{ d: t, kg: 35, reps: 3, rir: 2 }],
       tractions: [{ d: t, kg: 15, reps: 3, rir: 2 }],
       mu: [{ d: t, kg: 1.25, reps: 1, rir: 0 }],
-      squat: [{ d: t, kg: 100, reps: 1, rir: 0 }],
+      squat: [{ d: t, kg: 80, reps: 3, rir: 0 }],
       hspu: [], planche: [{ d: t, lvl: 1, sec: 15 }], fl: [{ d: t, lvl: 2, sec: 15 }], hs: [{ d: t, sec: 32 }]
     },
     done: {}, chk: {}, out: {}
@@ -281,6 +281,10 @@ function norm(s) {
     const lb = out.bw.slice().sort((a, b) => a.d < b.d ? -1 : 1).slice(-1)[0];
     if (lb && +lb.kg === 63.6) out.bw = out.bw.concat([{ d: t, kg: 69.5 }]);
     out.v = 2; needSave = true;
+  }
+  if (!(out.v >= 3)) { // v3 : squat recalé (2–3 reps à 80 kg, 100 kg pas encore validé)
+    out.rec.squat = out.rec.squat.filter(r => +r.kg < 100 && !(+r.kg >= 90 && +r.reps === 1)).concat([{ d: '2026-12-13', kg: 80, reps: 3, rir: 0 }]);
+    out.v = 3; needSave = true;
   }
   return out;
 }
