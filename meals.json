@@ -1,4 +1,21 @@
 {
-  "target": { "kcal": 3600, "p": 140, "c": 535, "f": 100 },
-  "meals": []
+  "target": {
+    "kcal": 3600,
+    "p": 140,
+    "c": 535,
+    "f": 100
+  },
+  "meals": [
+    {
+      "id": "2026-12-14-pdj",
+      "d": "2026-12-14",
+      "t": "06:54",
+      "name": "Petit-déjeuner",
+      "items": "Porridge (100 g flocons d'avoine, 300 ml lait entier, 20 g chocolat en poudre), 3 œufs au plat, 1 banane, 1 verre de jus de fruits (~200 ml)",
+      "kcal": 1090,
+      "p": 47,
+      "c": 133,
+      "f": 39
+    }
+  ]
 }
