@@ -38,6 +38,17 @@
       "p": 28,
       "c": 23,
       "f": 8
+    },
+    {
+      "id": "2026-12-14-dej",
+      "d": "2026-12-14",
+      "t": "12:00",
+      "name": "Déjeuner (cantine)",
+      "items": "Riz blanc (~200 g cuit), paupiette (~130 g) + morceaux de viande en sauce, 2 morceaux de baguette (~60 g), 1 beignet, 1 yaourt Danone nature sucré (71 kcal)",
+      "kcal": 1120,
+      "p": 47,
+      "c": 141,
+      "f": 41
     }
   ]
 }
