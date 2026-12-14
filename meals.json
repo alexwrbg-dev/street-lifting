@@ -60,6 +60,17 @@
       "p": 37,
       "c": 148,
       "f": 18
+    },
+    {
+      "id": "2026-12-14-diner",
+      "d": "2026-12-14",
+      "t": "20:15",
+      "name": "Dîner",
+      "items": "4 aiguillettes de poulet (~130 g), sauce crème au curry, purée (~250 g)",
+      "kcal": 580,
+      "p": 46,
+      "c": 38,
+      "f": 26
     }
   ]
 }
