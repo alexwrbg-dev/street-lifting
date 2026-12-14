@@ -27,6 +27,17 @@
       "p": 2,
       "c": 13,
       "f": 1
+    },
+    {
+      "id": "2026-12-14-shaker",
+      "d": "2026-12-14",
+      "t": "07:46",
+      "name": "Shaker",
+      "items": "454 ml lait entier, 17 g whey, 3 g créatine",
+      "kcal": 363,
+      "p": 28,
+      "c": 23,
+      "f": 17
     }
   ]
 }
