@@ -126,6 +126,17 @@
       "p": 58,
       "c": 177,
       "f": 44
+    },
+    {
+      "id": "2026-12-15-gouter",
+      "d": "2026-12-15",
+      "t": "18:32",
+      "name": "Goûter",
+      "items": "60 g flocons d'avoine, 250 ml lait demi-écrémé, 15 g chocolat en poudre",
+      "kcal": 390,
+      "p": 18,
+      "c": 56,
+      "f": 9
     }
   ]
 }
