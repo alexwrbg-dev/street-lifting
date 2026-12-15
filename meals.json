@@ -104,6 +104,17 @@
       "p": 4,
       "c": 24,
       "f": 2
+    },
+    {
+      "id": "2026-12-15-shaker",
+      "d": "2026-12-15",
+      "t": "07:25",
+      "name": "Shaker",
+      "items": "454 ml lait demi-écrémé, 17 g whey, 3 g créatine",
+      "kcal": 277,
+      "p": 28,
+      "c": 23,
+      "f": 8
     }
   ]
 }
