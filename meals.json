@@ -93,6 +93,17 @@
       "p": 47,
       "c": 133,
       "f": 33
+    },
+    {
+      "id": "2026-12-15-pain",
+      "d": "2026-12-15",
+      "t": "06:57",
+      "name": "Pain de mie",
+      "items": "2 tranches de pain de mie Harrys 100 % mie",
+      "kcal": 130,
+      "p": 4,
+      "c": 24,
+      "f": 2
     }
   ]
 }
