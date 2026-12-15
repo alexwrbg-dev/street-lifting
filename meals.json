@@ -115,6 +115,17 @@
       "p": 28,
       "c": 23,
       "f": 8
+    },
+    {
+      "id": "2026-12-15-dej",
+      "d": "2026-12-15",
+      "t": "12:55",
+      "name": "Déjeuner (cantine)",
+      "items": "Coquillettes (~250 g cuites), 4 ailes de poulet rôties, 2 morceaux de baguette (~100 g), salade piémontaise (~120 g), yaourt Danone abricot (115 g), canette de Fanta orange (33 cl)",
+      "kcal": 1365,
+      "p": 58,
+      "c": 177,
+      "f": 44
     }
   ]
 }
