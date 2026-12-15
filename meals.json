@@ -137,6 +137,17 @@
       "p": 18,
       "c": 56,
       "f": 9
+    },
+    {
+      "id": "2026-12-15-diner",
+      "d": "2026-12-15",
+      "t": "21:33",
+      "name": "Dîner",
+      "items": "Spaghetti (~250 g cuits) sauce tomate, pecorino râpé (~20 g), steak haché (~150 g cuit)",
+      "kcal": 830,
+      "p": 55,
+      "c": 82,
+      "f": 31
     }
   ]
 }
