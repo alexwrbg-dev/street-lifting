@@ -181,6 +181,17 @@
       "p": 32,
       "c": 65,
       "f": 44
+    },
+    {
+      "id": "2026-12-16-sandwich",
+      "d": "2026-12-16",
+      "t": "14:01",
+      "name": "Sandwich Sodebo Méga poulet rôti œuf",
+      "items": "Sandwich pain suédois poulet rôti œuf, 230 g (valeurs de l'étiquette)",
+      "kcal": 626,
+      "p": 22,
+      "c": 69,
+      "f": 28
     }
   ]
 }
