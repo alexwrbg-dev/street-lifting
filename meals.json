@@ -148,6 +148,28 @@
       "p": 55,
       "c": 82,
       "f": 31
+    },
+    {
+      "id": "2026-12-16-pdj",
+      "d": "2026-12-16",
+      "t": "08:07",
+      "name": "Petit-déjeuner",
+      "items": "Porridge (100 g flocons d'avoine, 300 ml lait demi-écrémé, 20 g chocolat en poudre), 3 œufs au plat, 1 banane, 1 verre de jus de fruits (~200 ml)",
+      "kcal": 1033,
+      "p": 47,
+      "c": 133,
+      "f": 33
+    },
+    {
+      "id": "2026-12-16-shaker",
+      "d": "2026-12-16",
+      "t": "08:07",
+      "name": "Shaker",
+      "items": "454 ml lait demi-écrémé, 17 g whey, 3 g créatine",
+      "kcal": 277,
+      "p": 28,
+      "c": 23,
+      "f": 8
     }
   ]
 }
