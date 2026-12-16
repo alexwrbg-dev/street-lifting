@@ -274,6 +274,7 @@ function norm(s) {
   out.out = (s.out && typeof s.out === 'object') ? s.out : {};
   out.top = (s.top && typeof s.top === 'object') ? s.top : {};
   out.meals = (s.meals && typeof s.meals === 'object') ? s.meals : {};
+  out.abs = (s.abs && typeof s.abs === 'object') ? s.abs : {};
   if (!(s.v >= 2)) { // mise à jour v2 : squat 1RM 100 kg, muscle-up propre à +1,25 kg
     const t = todayISO();
     out.rec.squat = out.rec.squat.concat([{ d: t, kg: 100, reps: 1, rir: 0 }]);
@@ -689,6 +690,7 @@ function renderToday() {
   const w = weekOf(viewDate), s = getSession(viewDate), isToday = viewDate === todayISO();
   header(weekLabel(viewDate), isToday ? 'Aujourd’hui' : DNAME[parse(viewDate).getDay()]);
   let h = `<div class="dnav"><button id="prev">‹</button><div class="mid"><b>${nice(viewDate)}</b><span>${isToday ? 'Aujourd’hui' : '<a href="#" id="goToday" style="color:var(--acc2)">Revenir à aujourd’hui</a>'}</span></div><button id="next">›</button></div>`;
+  h += absHTML(viewDate);
   if (!s) {
     h += `<div class="card rest"><div class="big">💤</div><h2 style="margin-top:8px">Repos</h2><p class="muted small" style="line-height:1.5">Vrai repos : pas de dips, tractions ou muscle-up lourds.<br>Marche, un peu de mobilité, mange bien et dors 8–9 h.</p></div>`;
   } else {
@@ -764,6 +766,7 @@ function renderToday() {
     else { S.done[viewDate] = true; toast('Séance validée 💪'); }
     persist(); render(); const nb = $('#doneBtn'); if (nb) nb.classList.add('pop');
   };
+  const ac = $('#absChk'); if (ac) ac.onclick = () => { S.abs = S.abs || {}; if (S.abs[viewDate]) delete S.abs[viewDate]; else { S.abs[viewDate] = true; toast('Abdos faits ✓'); } persist(); render(); };
   document.querySelectorAll('.cal .d[data-d]').forEach(b => b.onclick = () => { viewDate = b.dataset.d; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 function calendarHTML() {
@@ -819,6 +822,7 @@ function renderProg() {
     s.items.forEach(it => { h += `<div class="pex"><span>${esc(it.n)}</span><span class="r">${it.rx ? esc(it.rx.b) : ''}${it.rx && it.rx.s ? `<em>${esc(it.rx.s)}</em>` : ''}${it.rx2 ? `<em>+ ${esc(it.rx2.b)} ${esc(it.rx2.s)}</em>` : ''}</span></div>`; });
     h += `</div></details>`;
   }
+  h += `<div class="card small muted" style="line-height:1.6"><b style="color:var(--txt)">☀️ Abdos du matin (dès le 17 déc.)</b><br>10 minutes chaque matin, 7 jours sur 7, à cocher dans l'onglet Séance. Version légère les jours de salle lourde (mercredi, vendredi, dimanche).</div>`;
   h += `<div class="card small muted" style="line-height:1.6"><b style="color:var(--txt)">Comment ça marche (depuis le 14 déc.)</b><br>Chaque mouvement 2 fois par semaine : un jour <b style="color:var(--txt)">LOURD</b> (1 série du jour à 2–3 reps avec 2 de marge, puis 4 × 4) et un jour <b style="color:var(--txt)">volume</b> (4 × 5–6 plus léger). Squat lourd mercredi, dips lourd vendredi, tractions lourd dimanche.<br>• Jour lourd « Réussi » → +1,25 kg la semaine suivante (+2,5 kg au squat).<br>• « Raté » → même charge la semaine suivante.<br>• Nouveau record dans Records → tout se recale dessus. Les charges partent de ton meilleur 1RM estimé des 4 dernières semaines.<br>• Deload en S8, test 1RM en S12 : on ne teste plus de max chaque semaine.</div>`;
   $('#view').innerHTML = h;
   document.querySelectorAll('.chip[data-w]').forEach(b => b.onclick = () => { progWeek = +b.dataset.w; render(); });
@@ -1044,6 +1048,26 @@ function drawChart() {
       scales: { x: { grid: { display: false }, ticks: { color: '#8b94a9', font: { family: 'Inter', size: 11 } } }, y: { grid: { color: '#1e2431' }, border: { display: false }, ticks: { color: '#8b94a9', font: { family: 'Inter', size: 11 } } } }
     }
   });
+}
+
+/* ============ ABDOS DU MATIN ============ */
+const ABS_START = '2026-12-17';
+const ABS = {
+  1: [['Crunchs', '3 × 15'], ['Relevés de jambes au sol', '3 × 12'], ['Planche (gainage)', '3 × 40 s']],
+  2: [['Hollow body', '3 × 30 s'], ['Crunchs vélo', '3 × 20'], ['Gainage latéral', '3 × 30 s/côté']],
+  3: [['Dead bug', '3 × 10/côté'], ['Planche (gainage)', '3 × 30 s'], ['Crunchs', '2 × 15']],
+  4: [['Relevés de genoux suspendu', '3 × 12'], ['Russian twist', '3 × 20'], ['Planche (gainage)', '3 × 45 s']],
+  5: [['Hollow body', '3 × 30 s'], ['Crunchs', '3 × 15'], ['Gainage latéral', '3 × 30 s/côté']],
+  6: [['Relevés de jambes au sol', '3 × 12'], ['Crunchs vélo', '3 × 20'], ['Planche (gainage)', '3 × 40 s']],
+  0: [['Dead bug', '3 × 10/côté'], ['Russian twist', '3 × 20'], ['Hollow body', '2 × 30 s']]
+};
+function absHTML(date) {
+  if (date < ABS_START) return '';
+  const dow = parse(date).getDay(), on = !!(S.abs || {})[date], light = dow === 3 || dow === 5 || dow === 0;
+  let h = `<div class="card sess" style="--c:var(--acc2)"><div class="sess-h"><div><div class="place">☀️ Le matin · 10 min</div><h2>Abdos</h2></div><button class="chk${on ? ' on' : ''}" id="absChk" aria-label="Abdos faits" style="margin-top:6px"></button></div>`;
+  if (light) h += `<div class="exd" style="margin:4px 0 6px">Version légère : grosse séance à la salle aujourd'hui, ne fatigue pas ton gainage.</div>`;
+  ABS[dow].forEach(([n, r]) => { h += `<div class="pex"><span>${n}</span><span class="r">${r}</span></div>`; });
+  return h + `</div>`;
 }
 
 /* ============ NUTRITION ============ */
