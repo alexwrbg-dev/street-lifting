@@ -170,6 +170,17 @@
       "p": 28,
       "c": 23,
       "f": 8
+    },
+    {
+      "id": "2026-12-16-dej",
+      "d": "2026-12-16",
+      "t": "13:41",
+      "name": "Déjeuner (Chikin Bang)",
+      "items": "Burger poulet frit coréen (pain brioché, sauce, salade, oignon), petite salade crudités sauce blanche, Coca zéro 33 cl",
+      "kcal": 800,
+      "p": 32,
+      "c": 65,
+      "f": 44
     }
   ]
 }
