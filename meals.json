@@ -203,6 +203,17 @@
       "p": 40,
       "c": 161,
       "f": 20
+    },
+    {
+      "id": "2026-12-16-diner",
+      "d": "2026-12-16",
+      "t": "21:47",
+      "name": "Dîner",
+      "items": "3 œufs, 3 tranches de pain de mie, 1 verre de lait demi-écrémé (~300 ml), 1 banane, 2 carrés de chocolat",
+      "kcal": 735,
+      "p": 37,
+      "c": 83,
+      "f": 29
     }
   ]
 }
