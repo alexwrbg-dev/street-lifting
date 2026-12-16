@@ -192,6 +192,17 @@
       "p": 22,
       "c": 69,
       "f": 28
+    },
+    {
+      "id": "2026-12-16-gouter",
+      "d": "2026-12-16",
+      "t": "17:54",
+      "name": "Goûter",
+      "items": "120 g flocons d'avoine, 500 ml lait demi-écrémé, 25 g chocolat en poudre, 1 banane, 2 tranches de pain de mie",
+      "kcal": 1000,
+      "p": 40,
+      "c": 161,
+      "f": 20
     }
   ]
 }
