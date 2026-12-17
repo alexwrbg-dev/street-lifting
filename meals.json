@@ -269,6 +269,17 @@
       "p": 27,
       "c": 80,
       "f": 26
+    },
+    {
+      "id": "2026-12-17-dessert",
+      "d": "2026-12-17",
+      "t": "22:58",
+      "name": "Dessert",
+      "items": "2 tranches de pain de mie, 6 carrés de chocolat (~30 g), 1 verre de lait demi-écrémé (300 ml), 1 banane",
+      "kcal": 540,
+      "p": 18,
+      "c": 80,
+      "f": 17.5
     }
   ]
 }
