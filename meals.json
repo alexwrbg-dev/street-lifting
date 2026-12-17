@@ -258,6 +258,17 @@
       "p": 21,
       "c": 89,
       "f": 8
+    },
+    {
+      "id": "2026-12-17-diner",
+      "d": "2026-12-17",
+      "t": "21:04",
+      "name": "Dîner",
+      "items": "Pizza fromage (environ 2/3 d'une pizza surgelée, ~270 g)",
+      "kcal": 675,
+      "p": 27,
+      "c": 80,
+      "f": 26
     }
   ]
 }
