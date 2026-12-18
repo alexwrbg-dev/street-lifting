@@ -313,6 +313,17 @@
       "p": 27.5,
       "c": 103.5,
       "f": 23
+    },
+    {
+      "id": "2026-12-18-diner",
+      "d": "2026-12-18",
+      "t": "20:40",
+      "name": "Dîner",
+      "items": "Pizza poulet barbecue entière (taille moyenne, pâte fine), poivrons",
+      "kcal": 1200,
+      "p": 60,
+      "c": 140,
+      "f": 42
     }
   ]
 }
