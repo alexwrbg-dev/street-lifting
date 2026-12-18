@@ -280,6 +280,17 @@
       "p": 18,
       "c": 80,
       "f": 17.5
+    },
+    {
+      "id": "2026-12-18-pdj",
+      "d": "2026-12-18",
+      "t": "07:11",
+      "name": "Petit-déjeuner",
+      "items": "70 g cornflakes, 500 ml lait demi-écrémé, 20 g chocolat en poudre",
+      "kcal": 570,
+      "p": 24,
+      "c": 94,
+      "f": 9.5
     }
   ]
 }
