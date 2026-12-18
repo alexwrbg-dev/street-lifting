@@ -308,11 +308,11 @@
       "d": "2026-12-18",
       "t": "12:57",
       "name": "Déjeuner (cantine)",
-      "items": "Semoule (~200 g cuite), petit burger (steak fin), 2 morceaux de baguette (~80 g), carottes et chou rouge râpés + vinaigrette, crème dessert vanille Nova 125 g",
-      "kcal": 1010,
-      "p": 36,
-      "c": 153,
-      "f": 25.5
+      "items": "Semoule (~80 g cuite), petit burger (steak fin), 2 morceaux de baguette (~40 g), carottes et chou rouge râpés + vinaigrette, crème dessert vanille Nova 125 g",
+      "kcal": 750,
+      "p": 27.5,
+      "c": 103.5,
+      "f": 23
     }
   ]
 }
