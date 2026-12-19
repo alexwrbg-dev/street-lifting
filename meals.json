@@ -357,6 +357,17 @@
       "p": 18,
       "c": 74,
       "f": 31
+    },
+    {
+      "id": "2026-12-19-gouter",
+      "d": "2026-12-19",
+      "t": "17:06",
+      "name": "Goûter",
+      "items": "Bol : 200 g fromage blanc, 60 g flocons d'avoine, 40 g beurre de cacahuète, 1 banane, 15 g chocolat en poudre, 20 g miel",
+      "kcal": 830,
+      "p": 35,
+      "c": 102,
+      "f": 31.5
     }
   ]
 }
