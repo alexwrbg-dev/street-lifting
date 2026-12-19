@@ -390,6 +390,17 @@
       "p": 7.5,
       "c": 47,
       "f": 23.5
+    },
+    {
+      "id": "2026-12-19-soir",
+      "d": "2026-12-19",
+      "t": "23:45",
+      "name": "Collation du soir",
+      "items": "80 g cornflakes, 500 ml lait demi-écrémé, 20 g chocolat en poudre, 1 banane, 3 tranches de pain de mie avec 4 carrés de chocolat",
+      "kcal": 1015,
+      "p": 34,
+      "c": 175,
+      "f": 19.5
     }
   ]
 }
