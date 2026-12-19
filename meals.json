@@ -368,6 +368,17 @@
       "p": 35,
       "c": 102,
       "f": 31.5
+    },
+    {
+      "id": "2026-12-19-barre",
+      "d": "2026-12-19",
+      "t": "17:07",
+      "name": "Barres Nature Valley",
+      "items": "1 sachet Nature Valley Crunchy avoine & chocolat noir (2 barres, 42 g)",
+      "kcal": 195,
+      "p": 4,
+      "c": 27,
+      "f": 7.5
     }
   ]
 }
