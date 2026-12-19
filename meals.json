@@ -324,6 +324,28 @@
       "p": 60,
       "c": 140,
       "f": 42
+    },
+    {
+      "id": "2026-12-19-pdj",
+      "d": "2026-12-19",
+      "t": "09:45",
+      "name": "Petit-déjeuner",
+      "items": "Bol : 200 g fromage blanc, 60 g flocons d'avoine, 40 g beurre de cacahuète, 1 banane, 15 g chocolat en poudre, 20 g miel ; 2 tranches de pain de mie ; jus de fruits (~200 ml)",
+      "kcal": 1050,
+      "p": 40,
+      "c": 146,
+      "f": 33.5
+    },
+    {
+      "id": "2026-12-19-shaker",
+      "d": "2026-12-19",
+      "t": "11:36",
+      "name": "Shaker",
+      "items": "454 ml lait demi-écrémé, 17 g whey, 3 g créatine",
+      "kcal": 277,
+      "p": 28,
+      "c": 23,
+      "f": 8
     }
   ]
 }
