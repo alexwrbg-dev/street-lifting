@@ -346,6 +346,17 @@
       "p": 28,
       "c": 23,
       "f": 8
+    },
+    {
+      "id": "2026-12-19-dej",
+      "d": "2026-12-19",
+      "t": "12:45",
+      "name": "Déjeuner",
+      "items": "Pommes noisettes au four (~23, ~230 g), 4 poissons panés",
+      "kcal": 655,
+      "p": 18,
+      "c": 74,
+      "f": 31
     }
   ]
 }
