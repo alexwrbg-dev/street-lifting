@@ -423,6 +423,17 @@
       "p": 28,
       "c": 23,
       "f": 8
+    },
+    {
+      "id": "2026-12-20-dej",
+      "d": "2026-12-20",
+      "t": "12:35",
+      "name": "Déjeuner",
+      "items": "Petits pois cuisinés aux oignons (~250 g), pommes de terre sautées avec lardons (~200 g), poulet rôti effiloché (~130 g) + jus",
+      "kcal": 765,
+      "p": 50,
+      "c": 70,
+      "f": 30
     }
   ]
 }
