@@ -445,6 +445,17 @@
       "p": 5,
       "c": 50,
       "f": 20
+    },
+    {
+      "id": "2026-12-20-diner",
+      "d": "2026-12-20",
+      "t": "20:44",
+      "name": "Dîner (planche)",
+      "items": "Riz vinaigré (150 g cru, 420 g cuit), omelette de 3 œufs + 1 c. à café d'huile, 1 boîte de thon au naturel, 3 tranches de pain de mie",
+      "kcal": 1175,
+      "p": 63,
+      "c": 174,
+      "f": 25
     }
   ]
 }
