@@ -456,6 +456,17 @@
       "p": 63,
       "c": 174,
       "f": 25
+    },
+    {
+      "id": "2026-12-20-dessert",
+      "d": "2026-12-20",
+      "t": "21:53",
+      "name": "Dessert",
+      "items": "Bol : 200 g fromage blanc, 100 g flocons d'avoine, 40 g beurre de cacahuète, 1 banane, 20 g miel, 15 g chocolat en poudre",
+      "kcal": 980,
+      "p": 40,
+      "c": 126,
+      "f": 34.5
     }
   ]
 }
