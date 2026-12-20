@@ -434,6 +434,17 @@
       "p": 50,
       "c": 70,
       "f": 30
+    },
+    {
+      "id": "2026-12-20-cookie",
+      "d": "2026-12-20",
+      "t": "17:04",
+      "name": "Cookie géant",
+      "items": "5 petites parts de cookie géant aux pépites de chocolat (80 kcal la part)",
+      "kcal": 400,
+      "p": 5,
+      "c": 50,
+      "f": 20
     }
   ]
 }
