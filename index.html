@@ -469,6 +469,63 @@ function prescribe2(k, kind, w, date) {
   const light = isDeload(w) || w === 12, reps = light ? 5 : w >= 9 ? 5 : 6;
   return { b: (light ? 3 : 4) + ' × ' + reps, s: loadTxt(k, L(reps, light ? 6 : 5)) };
 }
+function vacSession(dow, w, date) {
+  const P = (k, kind) => { const rx = prescribe2(k, kind, w, date); const it = { main: true, k, kind, rx }; if (rx && rx.bo) it.rx2 = rx.bo; return it; };
+  const hd = isDeload(w) ? 'Deload : 3 séries de 3, faciles.' : 'Série du jour : 1 série à la charge indiquée, 2 reps de marge. Puis 4 × 4 plus léger (2e pastille). Repos 3–4 min.';
+  const X = (n, b, d) => d ? { n, d, rx: { b, s: '' } } : { n, rx: { b, s: '' } };
+  const ABS = [X('Relevés de jambes suspendu', '4 × 12'), X('Crunch à la poulie haute', '4 × 12–15'), X('Gainage (planche)', '3 × 45 s')];
+  switch (dow) {
+    case 1: return { t: 'PUSH lourd', place: '🏋️ Salle', c: 'var(--push)', items: [
+      Object.assign(P('dips', 'heavy'), { n: 'Dips lestés — LOURD', d: hd }),
+      X('Développé incliné haltères', '4 × 8–10', 'Pecs du haut : la clé du look « Jason ».'),
+      X('Développé militaire haltères', '3 × 8–10'),
+      X('Élévations latérales', '4 × 12–15', 'Épaules larges. Lent et contrôlé, pas d’élan.'),
+      X('Écartés à la poulie', '3 × 12'),
+      X('Extension triceps poulie', '3 × 12')] };
+    case 2: return { t: 'PULL lourd', place: '🏋️ Salle', c: 'var(--pull)', items: [
+      Object.assign(P('mu', 'mu'), { n: 'Muscle-up lesté', d: 'En premier, frais. Singles propres, repos 3 min.' }),
+      Object.assign(P('tractions', 'heavy'), { n: 'Tractions lestées — LOURD', d: hd }),
+      X('Rowing barre', '4 × 8'),
+      X('Tirage horizontal à la poulie', '3 × 10–12'),
+      X('Face pulls', '3 × 15'),
+      X('Curl incliné haltères', '3 × 10'),
+      X('Curl marteau', '3 × 12')] };
+    case 3: return { t: 'JAMBES lourd + ABDOS', place: '🏋️ Salle', c: 'var(--legs)', items: [
+      Object.assign(P('squat', 'heavy'), { n: 'Squat barre — LOURD', d: hd + ' Barres de sécurité réglées.' }),
+      X('Romanian deadlift', '3 × 8'),
+      X('Presse à cuisses', '3 × 10–12'),
+      X('Leg curl', '3 × 12'),
+      X('Mollets', '4 × 15')].concat(ABS) };
+    case 4: return { t: 'Récupération active', place: '🏋️ Salle', c: '#7fa6ff', note: 'Soirée légère pour récupérer : tu enchaînes 14 séances par semaine, celle-ci doit te laisser frais.', items: [
+      X('Vélo ou tapis, allure tranquille', '20–30 min'),
+      X('Élévations latérales légères', '3 × 20', 'Les épaules récupèrent vite : un peu de volume en plus pour la largeur.'),
+      X('Mobilité épaules, hanches et dos', '10 min')] };
+    case 5: return { t: 'PUSH volume (physique)', place: '🏋️ Salle', c: 'var(--push)', items: [
+      Object.assign(P('dips', 'vol'), { n: 'Dips lestés — volume', d: 'Contrôlé, aucune rep à l’échec.' }),
+      X('Développé couché haltères', '4 × 10'),
+      X('Développé incliné à la machine ou à la poulie', '3 × 12'),
+      X('Élévations latérales', '5 × 15'),
+      X('Oiseau (arrière d’épaule)', '3 × 15'),
+      X('Triceps poulie corde + barre au front', '3 × 12 + 3 × 10')] };
+    case 6: return { t: 'PULL volume (physique)', place: '🏋️ Salle', c: 'var(--pull)', items: [
+      Object.assign(P('tractions', 'vol'), { n: 'Tractions lestées — volume', d: 'Jusqu’à la poitrine, aucune rep à l’échec.' }),
+      X('Tirage vertical prise large', '4 × 10–12', 'Pour la largeur du dos.'),
+      X('Rowing haltère', '3 × 10/bras'),
+      X('Pullover à la poulie', '3 × 12'),
+      X('Curl barre', '4 × 10'),
+      X('Curl concentré', '3 × 12'),
+      X('Face pulls', '3 × 15')] };
+    case 0: return { t: 'JAMBES volume + ABDOS', place: '🏋️ Salle', c: 'var(--legs)', items: [
+      Object.assign(P('squat', 'sqvol'), { n: 'Squat barre — volume', d: 'Descente contrôlée, plus léger que mercredi.' }),
+      X('Squat bulgare', '3 × 10/jambe'),
+      X('Leg extension', '3 × 15'),
+      X('Leg curl', '3 × 12'),
+      X('Mollets', '4 × 15'),
+      X('Élévations latérales', '3 × 15'),
+      X('Roue abdominale', '3 × 10')].concat(ABS.slice(0, 2)) };
+  }
+  return null;
+}
 function newSession(dow, w, date) {
   const P = (k, kind) => { const rx = prescribe2(k, kind, w, date); const it = { main: true, k, kind, rx }; if (rx && rx.bo) it.rx2 = rx.bo; return it; };
   const HD = { r: 'Série du jour : 1 série à la charge indiquée, 2 reps de marge. Puis 4 × 4 plus léger (2e pastille). Repos 3–4 min.', dl: 'Deload : 3 séries de 3, faciles.' };
@@ -557,6 +614,7 @@ function skill(k) {
 
 function session(dow, w, date) {
   if (isPyrDay(date)) return pyrSession(dow, w, date);
+  if (date >= AM_FROM && date <= AM_TO) return vacSession(dow, w, date);
   if (date >= NEW_START && dow !== 1 && dow !== 4) return newSession(dow, w, date);
   const P = (k, kind) => ({ main: true, k, kind, rx: prescribe(k, kind, w, date) });
   switch (dow) {
@@ -825,7 +883,7 @@ function renderProg() {
     s.items.forEach(it => { h += `<div class="pex"><span>${esc(it.n)}</span><span class="r">${it.rx ? esc(it.rx.b) : ''}${it.rx && it.rx.s ? `<em>${esc(it.rx.s)}</em>` : ''}${it.rx2 ? `<em>+ ${esc(it.rx2.b)} ${esc(it.rx2.s)}</em>` : ''}</span></div>`; });
     h += `</div></details>`;
   }
-  h += `<div class="card small muted" style="line-height:1.6"><b style="color:var(--txt)">🏖️ Vacances (21 déc. → 3 janv.) : 2 séances par jour</b><br>Le matin à la maison, une séance au poids du corps pour le physique : dos large, épaules, bras, pecs du haut et jambes. Le soir, la séance habituelle (force). Le matin reste toujours loin de l'échec, pour ne pas abîmer tes séances lourdes.</div>`;
+  h += `<div class="card small muted" style="line-height:1.6"><b style="color:var(--txt)">🏖️ Vacances (21 déc. → 3 janv.) : salle tous les soirs + tour de traction le matin</b><br>Soir : lun. push lourd · mar. pull lourd (+ muscle-up) · mer. jambes lourd + abdos · jeu. récup active · ven. push volume · sam. pull volume · dim. jambes volume + abdos.<br>Matin (tour de traction, 30–40 min) : tractions et dips au poids du corps, toujours avec 2–3 reps de marge. Si les coudes tirent, saute d'abord la séance du matin.</div>`;
   h += `<div class="card small muted" style="line-height:1.6"><b style="color:var(--txt)">☀️ Abdos du matin (dès le 17 déc.)</b><br>10 minutes chaque matin, 7 jours sur 7, à cocher dans l'onglet Séance. Version légère les jours de salle lourde (mercredi, vendredi, dimanche).</div>`;
   h += `<div class="card small muted" style="line-height:1.6"><b style="color:var(--txt)">Comment ça marche (depuis le 14 déc.)</b><br>Chaque mouvement 2 fois par semaine : un jour <b style="color:var(--txt)">LOURD</b> (1 série du jour à 2–3 reps avec 2 de marge, puis 4 × 4) et un jour <b style="color:var(--txt)">volume</b> (4 × 5–6 plus léger). Squat lourd mercredi, dips lourd vendredi, tractions lourd dimanche.<br>• Jour lourd « Réussi » → +1,25 kg la semaine suivante (+2,5 kg au squat).<br>• « Raté » → même charge la semaine suivante.<br>• Nouveau record dans Records → tout se recale dessus. Les charges partent de ton meilleur 1RM estimé des 4 dernières semaines.<br>• Deload en S8, test 1RM en S12 : on ne teste plus de max chaque semaine.</div>`;
   $('#view').innerHTML = h;
@@ -1068,23 +1126,24 @@ const ABS = {
 /* ============ VACANCES : SÉANCE DU MATIN (21 déc. → 3 janv.) ============ */
 const AM_FROM = '2026-12-21', AM_TO = '2027-01-03';
 const AM = {
-  1: { t: 'Dos large & biceps', d: 'Pour le V du dos. Aucune série à l’échec : garde 2 reps de marge.', x: [['Tractions pronation, prise large', '5 × 6–8'], ['Chin-ups (supination)', '3 × 8–10'], ['Rowing inversé sous une table', '4 × 12'], ['Curl (sac à dos chargé ou bouteilles)', '4 × 12'], ['Superman au sol', '3 × 15']] },
-  2: { t: 'Pecs, épaules & triceps', d: 'Pecs du haut et épaules larges. Contrôle la descente (2–3 s).', x: [['Pompes pieds surélevés (pecs du haut)', '4 × 12–15'], ['Dips au poids du corps', '4 × 10–12'], ['Pike push-ups', '3 × 10'], ['Élévations latérales (bouteilles ou élastique)', '5 × 15–20'], ['Pompes diamant', '3 × max −2']] },
-  3: { t: 'Bras & épaules (léger)', d: 'Séance courte : squat lourd et dips ce soir, donc rien de lourd ce matin.', x: [['Curl (sac ou bouteilles)', '4 × 12–15'], ['Curl marteau', '3 × 12'], ['Élévations latérales', '4 × 20'], ['Oiseau (arrière d’épaule)', '3 × 15']] },
-  4: { t: 'Récupération active', d: 'Jour de repos : juste de quoi bouger. 30 minutes maximum.', x: [['Tractions faciles (technique)', '5 × 4'], ['Pompes', '3 × 15'], ['Élévations latérales', '3 × 20'], ['Marche dehors', '20–30 min']] },
-  5: { t: 'Jambes au poids du corps', d: 'Pour ne pas avoir des jambes en retard sur le haut du corps.', x: [['Pistol squat (ou assisté)', '4 × 5/jambe'], ['Fentes marchées', '3 × 12/jambe'], ['Pont fessier une jambe', '3 × 12/jambe'], ['Mollets debout une jambe', '4 × 20']] },
-  6: { t: 'Épaules & bras', d: 'Pas de tractions ce matin : tractions lourdes demain.', x: [['Pike push-ups', '4 × 10'], ['Élévations latérales', '5 × 15–20'], ['Dips au poids du corps', '3 × 12'], ['Curl', '4 × 12'], ['Extension triceps au sol', '3 × 15']] },
-  0: { t: 'Skills & mobilité', d: 'Garde tes forces pour le muscle-up et les tractions lourdes de ce soir.', x: [['Handstand libre', '10 min de pratique'], ['Mobilité épaules et hanches', '10 min'], ['Mollets', '3 × 20']] }
+  1: { t: 'Tractions technique', d: 'Ce soir : push lourd. Ce matin, tractions propres, 3 reps de marge, jamais à l’échec.', x: [['Tractions pronation', '5 × 5'], ['Chin-ups (supination)', '3 × 6'], ['Scapula pull-ups', '3 × 10'], ['Suspension (dead hang)', '2 × max']] },
+  2: { t: 'Dips & gainage', d: 'Ce soir : pull lourd. Ce matin, dips au poids du corps, sans forcer.', x: [['Dips au poids du corps', '5 × 8'], ['Pompes au sol', '3 × 15'], ['Pike push-ups au sol', '3 × 10'], ['L-sit sur les barres de dips', '4 × 10–15 s']] },
+  3: { t: 'Tractions volume', d: 'Ce soir : jambes. Tu peux pousser un peu plus le haut du corps ce matin, toujours 2 reps de marge.', x: [['Tractions pronation, prise large', '5 × 6–8'], ['Chin-ups', '3 × 8'], ['Négatives lentes (5 s de descente)', '3 × 3'], ['Relevés de genoux suspendu', '3 × 12']] },
+  4: { t: 'Dips volume', d: 'Jour plus léger le soir : bonne journée pour le volume de dips.', x: [['Dips au poids du corps', '5 × 10'], ['Pompes diamant au sol', '3 × 12'], ['L-sit sur les barres de dips', '3 × 15 s'], ['Suspension (dead hang)', '2 × max']] },
+  5: { t: 'Tractions faciles', d: 'Ce soir : push volume. Ce matin, tractions faciles pour le volume, jamais à l’échec.', x: [['Tractions pronation', '6 × 5'], ['Chin-ups', '3 × 8'], ['Scapula pull-ups', '3 × 10']] },
+  6: { t: 'Dips & pompes', d: 'Ce soir : pull volume. Ce matin, haut du corps en poussée.', x: [['Dips au poids du corps', '4 × 10'], ['Pompes au sol', '3 × 15'], ['Pike push-ups au sol', '3 × 10'], ['L-sit sur les barres de dips', '3 × 15 s']] },
+  0: { t: 'Explosivité (léger)', d: 'Séance courte : peu de reps, mais rapides et propres.', x: [['Tractions explosives poitrine à la barre', '5 × 3'], ['Dips explosifs', '4 × 5'], ['Suspension (dead hang)', '2 × max']] }
 };
 function amHTML(date) {
   if (date < AM_FROM || date > AM_TO) return '';
   const a = AM[parse(date).getDay()], on = !!(S.am || {})[date];
-  let h = `<div class="card sess" style="--c:#a78bfa"><div class="sess-h"><div><div class="place">🏖️ Vacances · séance du matin · 🏠</div><h2>${a.t}</h2></div><button class="chk${on ? ' on' : ''}" id="amChk" aria-label="Séance du matin faite" style="margin-top:6px"></button></div><div class="exd" style="margin:4px 0 6px">${a.d}</div>`;
+  let h = `<div class="card sess" style="--c:#a78bfa"><div class="sess-h"><div><div class="place">🏖️ Vacances · séance du matin · 🏠 tour de traction</div><h2>${a.t}</h2></div><button class="chk${on ? ' on' : ''}" id="amChk" aria-label="Séance du matin faite" style="margin-top:6px"></button></div><div class="exd" style="margin:4px 0 6px">${a.d}</div>`;
   a.x.forEach(([n, r]) => { h += `<div class="pex"><span>${n}</span><span class="r">${r}</span></div>`; });
   return h + `</div>`;
 }
 function absHTML(date) {
   if (date < ABS_START) return '';
+  if (date >= AM_FROM && date <= AM_TO) return ''; // vacances : abdos faits à la salle (mercredi et dimanche)
   const dow = parse(date).getDay(), on = !!(S.abs || {})[date], light = dow === 3 || dow === 5 || dow === 0;
   let h = `<div class="card sess" style="--c:var(--acc2)"><div class="sess-h"><div><div class="place">☀️ Le matin · 10 min</div><h2>Abdos</h2></div><button class="chk${on ? ' on' : ''}" id="absChk" aria-label="Abdos faits" style="margin-top:6px"></button></div>`;
   if (light) h += `<div class="exd" style="margin:4px 0 6px">Version légère : grosse séance à la salle aujourd'hui, ne fatigue pas ton gainage.</div>`;
