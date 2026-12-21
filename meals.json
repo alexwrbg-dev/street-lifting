@@ -500,6 +500,17 @@
       "p": 19,
       "c": 25,
       "f": 11
+    },
+    {
+      "id": "2026-12-21-diner",
+      "d": "2026-12-21",
+      "t": "21:09",
+      "name": "Dîner",
+      "items": "600 g de pâtes au thon à la crème fraîche (~380 g de coquillettes cuites, ~150 g de thon, ~70 g de crème fraîche)",
+      "kcal": 1000,
+      "p": 61,
+      "c": 120,
+      "f": 26
     }
   ]
 }
