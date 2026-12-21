@@ -511,6 +511,17 @@
       "p": 61,
       "c": 120,
       "f": 26
+    },
+    {
+      "id": "2026-12-21-collation",
+      "d": "2026-12-21",
+      "t": "00:45",
+      "name": "Collation (soir)",
+      "items": "Bol : 200 g de fromage blanc, 1 banane, 50 g de beurre de cacahuète",
+      "kcal": 565,
+      "p": 28,
+      "c": 45,
+      "f": 31
     }
   ]
 }
