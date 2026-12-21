@@ -489,6 +489,17 @@
       "p": 28,
       "c": 23,
       "f": 8
+    },
+    {
+      "id": "2026-12-21-croque",
+      "d": "2026-12-21",
+      "t": "13:59",
+      "name": "Croque-monsieur",
+      "items": "1 croque-monsieur : 2 tranches de pain de mie, blanc de poulet (~40 g), gruyère râpé (~20 g)",
+      "kcal": 285,
+      "p": 19,
+      "c": 25,
+      "f": 11
     }
   ]
 }
