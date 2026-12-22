@@ -577,6 +577,17 @@
       "p": 28,
       "c": 64,
       "f": 9
+    },
+    {
+      "id": "2026-12-22-dessert",
+      "d": "2026-12-22",
+      "t": "23:34",
+      "name": "Dessert",
+      "items": "McFlurry M&M's nappage chocolat (McDo)",
+      "kcal": 455,
+      "p": 9,
+      "c": 68,
+      "f": 16
     }
   ]
 }
