@@ -555,6 +555,17 @@
       "p": 28,
       "c": 23,
       "f": 8
+    },
+    {
+      "id": "2026-12-22-gouter",
+      "d": "2026-12-22",
+      "t": "17:12",
+      "name": "Goûter",
+      "items": "125 g de brioche, 30 g de beurre de cacahuète, 20 g d'amandes",
+      "kcal": 750,
+      "p": 22,
+      "c": 69,
+      "f": 42
     }
   ]
 }
