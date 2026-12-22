@@ -588,6 +588,17 @@
       "p": 9,
       "c": 68,
       "f": 16
+    },
+    {
+      "id": "2026-12-22-collation",
+      "d": "2026-12-22",
+      "t": "00:45",
+      "name": "Collation (soir)",
+      "items": "Gainer 60 g + 400 ml lait demi-écrémé, 40 g d'amandes",
+      "kcal": 660,
+      "p": 32,
+      "c": 71,
+      "f": 27
     }
   ]
 }
