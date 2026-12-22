@@ -522,6 +522,17 @@
       "p": 28,
       "c": 45,
       "f": 31
+    },
+    {
+      "id": "2026-12-22-pdj",
+      "d": "2026-12-22",
+      "t": "10:40",
+      "name": "Petit-déjeuner",
+      "items": "3 œufs, 90 g de Miel Pops, 250 ml de lait demi-écrémé",
+      "kcal": 687,
+      "p": 33,
+      "c": 89,
+      "f": 22
     }
   ]
 }
