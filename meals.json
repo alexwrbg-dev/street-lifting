@@ -632,6 +632,17 @@
       "p": 50,
       "c": 52,
       "f": 18
+    },
+    {
+      "id": "2026-12-23-dessert",
+      "d": "2026-12-23",
+      "t": "13:53",
+      "name": "Dessert",
+      "items": "Gros cookie pépites de chocolat (~85 g), 100 ml de lait demi-écrémé",
+      "kcal": 445,
+      "p": 8,
+      "c": 57,
+      "f": 21
     }
   ]
 }
