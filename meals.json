@@ -665,6 +665,17 @@
       "p": 24,
       "c": 72,
       "f": 12
+    },
+    {
+      "id": "2026-12-23-soupe",
+      "d": "2026-12-23",
+      "t": "20:12",
+      "name": "Soupe",
+      "items": "200 ml de soupe (oignons, carottes, butternut, poireaux)",
+      "kcal": 80,
+      "p": 2,
+      "c": 13,
+      "f": 2
     }
   ]
 }
