@@ -676,6 +676,28 @@
       "p": 2,
       "c": 13,
       "f": 2
+    },
+    {
+      "id": "2026-12-23-gainer",
+      "d": "2026-12-23",
+      "t": "23:00",
+      "name": "Gainer (après séance)",
+      "items": "60 g de gainer, 400 ml de lait demi-écrémé",
+      "kcal": 418,
+      "p": 24,
+      "c": 63,
+      "f": 7
+    },
+    {
+      "id": "2026-12-23-diner",
+      "d": "2026-12-23",
+      "t": "23:40",
+      "name": "Dîner",
+      "items": "Bol : 250 g de fromage blanc, 80 g de flocons d'avoine, 50 g de beurre de cacahuète, 30 g de miel, 10 g de chocolat en poudre + 25 g d'amandes",
+      "kcal": 1078,
+      "p": 47,
+      "c": 102,
+      "f": 52
     }
   ]
 }
