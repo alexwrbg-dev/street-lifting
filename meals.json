@@ -621,6 +621,17 @@
       "p": 12,
       "c": 25,
       "f": 9
+    },
+    {
+      "id": "2026-12-23-dej2",
+      "d": "2026-12-23",
+      "t": "13:36",
+      "name": "Déjeuner (suite)",
+      "items": "Poulet rôti (~150 g, avec un peu de peau) et pommes de terre rôties au jus (~250 g)",
+      "kcal": 600,
+      "p": 50,
+      "c": 52,
+      "f": 18
     }
   ]
 }
