@@ -599,6 +599,17 @@
       "p": 32,
       "c": 71,
       "f": 27
+    },
+    {
+      "id": "2026-12-23-pdj",
+      "d": "2026-12-23",
+      "t": "11:03",
+      "name": "Petit-déjeuner",
+      "items": "137 g de brioche, 30 g de Nutella, chocolat chaud (400 ml lait demi-écrémé + 25 g chocolat en poudre), 10 g d'amandes",
+      "kcal": 990,
+      "p": 29,
+      "c": 126,
+      "f": 40
     }
   ]
 }
