@@ -610,6 +610,17 @@
       "p": 29,
       "c": 126,
       "f": 40
+    },
+    {
+      "id": "2026-12-23-dej",
+      "d": "2026-12-23",
+      "t": "13:17",
+      "name": "Déjeuner",
+      "items": "Burger Select & Go « Le Pavé » graines & poulet (180 g)",
+      "kcal": 468,
+      "p": 23,
+      "c": 51,
+      "f": 18
     }
   ]
 }
