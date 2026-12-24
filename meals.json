@@ -698,6 +698,17 @@
       "p": 47,
       "c": 102,
       "f": 52
+    },
+    {
+      "id": "2026-12-24-dej",
+      "d": "2026-12-24",
+      "t": "12:34",
+      "name": "Déjeuner",
+      "items": "400 g de gnocchis poêlés au jambon, crème fraîche et fond de veau (~250 g gnocchis, ~100 g jambon, ~40 g crème)",
+      "kcal": 700,
+      "p": 27,
+      "c": 84,
+      "f": 26
     }
   ]
 }
