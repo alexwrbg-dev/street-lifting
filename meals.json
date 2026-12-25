@@ -742,6 +742,17 @@
       "p": 0,
       "c": 16,
       "f": 0
+    },
+    {
+      "id": "2026-12-25-pdj",
+      "d": "2026-12-25",
+      "t": "11:33",
+      "name": "Petit-déjeuner",
+      "items": "Egg muffin : muffin anglais, 2 tranches de cheddar, 1 tranche de bacon, 1 œuf",
+      "kcal": 385,
+      "p": 22,
+      "c": 27,
+      "f": 20
     }
   ]
 }
