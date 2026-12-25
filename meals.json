@@ -720,6 +720,28 @@
       "p": 38,
       "c": 56,
       "f": 26
+    },
+    {
+      "id": "2026-12-24-reveillon",
+      "d": "2026-12-24",
+      "t": "21:00",
+      "name": "Goûter + réveillon",
+      "items": "Reste de la journée (goûter + repas du réveillon), total journée fixé à 4500 kcal",
+      "kcal": 3177,
+      "p": 100,
+      "c": 350,
+      "f": 150
+    },
+    {
+      "id": "2026-12-25-marron",
+      "d": "2026-12-25",
+      "t": "09:40",
+      "name": "Marron glacé",
+      "items": "1 marron glacé (~22 g)",
+      "kcal": 70,
+      "p": 0,
+      "c": 16,
+      "f": 0
     }
   ]
 }
