@@ -753,6 +753,28 @@
       "p": 22,
       "c": 27,
       "f": 20
+    },
+    {
+      "id": "2026-12-25-jus",
+      "d": "2026-12-25",
+      "t": "11:33",
+      "name": "Jus de fruits",
+      "items": "1 verre de jus (~200 ml)",
+      "kcal": 90,
+      "p": 1,
+      "c": 20,
+      "f": 0
+    },
+    {
+      "id": "2026-12-25-choco",
+      "d": "2026-12-25",
+      "t": "11:36",
+      "name": "Chocolat chaud",
+      "items": "150 ml de lait + boule de chocolat fondante aux mini-chamallows",
+      "kcal": 270,
+      "p": 7,
+      "c": 32,
+      "f": 12
     }
   ]
 }
