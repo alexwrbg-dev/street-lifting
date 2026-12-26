@@ -830,6 +830,28 @@
       "p": 0,
       "c": 16,
       "f": 0
+    },
+    {
+      "id": "2026-12-26-bol",
+      "d": "2026-12-26",
+      "t": "23:40",
+      "name": "Bol de fromage blanc",
+      "items": "300 g de fromage blanc, 80 g de flocons d'avoine, 60 g de beurre de cacahuète, 30 g de miel, 10 g de chocolat en poudre, 25 g d'amandes",
+      "kcal": 1178,
+      "p": 53,
+      "c": 106,
+      "f": 58
+    },
+    {
+      "id": "2026-12-26-gainer",
+      "d": "2026-12-26",
+      "t": "00:30",
+      "name": "Gainer",
+      "items": "60 g de gainer, 400 ml de lait demi-écrémé",
+      "kcal": 418,
+      "p": 24,
+      "c": 63,
+      "f": 7
     }
   ]
 }
