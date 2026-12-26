@@ -786,6 +786,17 @@
       "p": 100,
       "c": 330,
       "f": 150
+    },
+    {
+      "id": "2026-12-26-pdj",
+      "d": "2026-12-26",
+      "t": "11:25",
+      "name": "Petit-déjeuner",
+      "items": "200 g de crunchy/granola aux carrés de chocolat, 400 ml de lait demi-écrémé",
+      "kcal": 1105,
+      "p": 32,
+      "c": 143,
+      "f": 42
     }
   ]
 }
