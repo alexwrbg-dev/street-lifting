@@ -797,6 +797,17 @@
       "p": 32,
       "c": 143,
       "f": 42
+    },
+    {
+      "id": "2026-12-26-gouter",
+      "d": "2026-12-26",
+      "t": "18:00",
+      "name": "Goûter",
+      "items": "115 g de crunchy aux carrés de chocolat, 400 ml de lait demi-écrémé",
+      "kcal": 714,
+      "p": 24,
+      "c": 90,
+      "f": 27
     }
   ]
 }
