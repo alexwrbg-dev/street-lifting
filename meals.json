@@ -775,6 +775,17 @@
       "p": 7,
       "c": 32,
       "f": 12
+    },
+    {
+      "id": "2026-12-25-reste",
+      "d": "2026-12-25",
+      "t": "21:00",
+      "name": "Repas de Noël + reste de la journée",
+      "items": "Complément pour fixer la journée à 4500 kcal",
+      "kcal": 3685,
+      "p": 100,
+      "c": 330,
+      "f": 150
     }
   ]
 }
