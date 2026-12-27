@@ -940,6 +940,17 @@
       "p": 34,
       "c": 67,
       "f": 32
+    },
+    {
+      "id": "2026-12-27-pb",
+      "d": "2026-12-27",
+      "t": "23:28",
+      "name": "Beurre de cacahuète",
+      "items": "1 cuillère de beurre de cacahuète (20 g)",
+      "kcal": 120,
+      "p": 5,
+      "c": 4,
+      "f": 10
     }
   ]
 }
