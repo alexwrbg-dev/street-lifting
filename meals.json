@@ -852,6 +852,17 @@
       "p": 24,
       "c": 63,
       "f": 7
+    },
+    {
+      "id": "2026-12-27-pdj",
+      "d": "2026-12-27",
+      "t": "11:59",
+      "name": "Petit-déjeuner",
+      "items": "3 œufs brouillés (5 g de beurre), 110 g de pain, chocolat chaud (400 ml lait demi-écrémé + 25 g chocolat en poudre), 1 banane",
+      "kcal": 945,
+      "p": 43,
+      "c": 122,
+      "f": 31
     }
   ]
 }
