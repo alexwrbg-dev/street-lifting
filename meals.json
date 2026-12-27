@@ -929,6 +929,17 @@
       "p": 20,
       "c": 64,
       "f": 9
+    },
+    {
+      "id": "2026-12-27-gainer",
+      "d": "2026-12-27",
+      "t": "23:23",
+      "name": "Gainer + amandes",
+      "items": "60 g de gainer, 400 ml de lait demi-écrémé, 50 g d'amandes",
+      "kcal": 708,
+      "p": 34,
+      "c": 67,
+      "f": 32
     }
   ]
 }
