@@ -918,6 +918,17 @@
       "p": 14,
       "c": 38,
       "f": 13
+    },
+    {
+      "id": "2026-12-27-bol",
+      "d": "2026-12-27",
+      "t": "23:17",
+      "name": "Bol du soir",
+      "items": "40 g de flocons d'avoine, 25 g de chocolat en poudre, 400 ml de lait demi-écrémé",
+      "kcal": 430,
+      "p": 20,
+      "c": 64,
+      "f": 9
     }
   ]
 }
