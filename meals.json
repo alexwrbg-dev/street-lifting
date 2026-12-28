@@ -1028,6 +1028,17 @@
       "p": 0,
       "c": 20,
       "f": 0
+    },
+    {
+      "id": "2026-12-28-gainer",
+      "d": "2026-12-28",
+      "t": "23:01",
+      "name": "Gainer + amandes",
+      "items": "73 g de gainer, 390 ml de lait demi-écrémé, 3 g de créatine, 60 g d'amandes",
+      "kcal": 811,
+      "p": 38,
+      "c": 78,
+      "f": 37
     }
   ]
 }
