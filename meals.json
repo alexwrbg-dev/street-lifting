@@ -1006,6 +1006,17 @@
       "p": 27,
       "c": 54,
       "f": 28
+    },
+    {
+      "id": "2026-12-28-diner",
+      "d": "2026-12-28",
+      "t": "19:28",
+      "name": "Dîner",
+      "items": "300 g de spaghettis bolognaise (viande hachée) + parmesan râpé",
+      "kcal": 520,
+      "p": 26,
+      "c": 60,
+      "f": 18
     }
   ]
 }
