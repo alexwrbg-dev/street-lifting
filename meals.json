@@ -1017,6 +1017,17 @@
       "p": 26,
       "c": 60,
       "f": 18
+    },
+    {
+      "id": "2026-12-28-sirop",
+      "d": "2026-12-28",
+      "t": "19:30",
+      "name": "Sirop",
+      "items": "1 verre de sirop de fraise à l'eau pétillante (~25 ml de sirop)",
+      "kcal": 80,
+      "p": 0,
+      "c": 20,
+      "f": 0
     }
   ]
 }
