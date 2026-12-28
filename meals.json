@@ -995,6 +995,17 @@
       "p": 6,
       "c": 4,
       "f": 4
+    },
+    {
+      "id": "2026-12-28-gouter",
+      "d": "2026-12-28",
+      "t": "17:17",
+      "name": "Salade Sodebo",
+      "items": "Salade Sodebo poulet-céréales 320 g (salade + vinaigrette + cookie + gressins)",
+      "kcal": 595,
+      "p": 27,
+      "c": 54,
+      "f": 28
     }
   ]
 }
