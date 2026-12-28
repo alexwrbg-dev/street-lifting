@@ -973,6 +973,17 @@
       "p": 10,
       "c": 4,
       "f": 25
+    },
+    {
+      "id": "2026-12-28-dej",
+      "d": "2026-12-28",
+      "t": "13:14",
+      "name": "Déjeuner",
+      "items": "Cordon bleu poêlé (~100 g), riz blanc (~200 g cuit), petits pois-carottes (~150 g)",
+      "kcal": 650,
+      "p": 25,
+      "c": 88,
+      "f": 17
     }
   ]
 }
