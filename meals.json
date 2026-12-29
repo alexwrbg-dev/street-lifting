@@ -1061,6 +1061,17 @@
       "p": 2,
       "c": 26,
       "f": 10
+    },
+    {
+      "id": "2026-12-29-pdj",
+      "d": "2026-12-29",
+      "t": "10:36",
+      "name": "Petit-déjeuner",
+      "items": "Bol : 200 g de fromage blanc, 70 g de flocons d'avoine, 1 banane, 30 g de beurre de cacahuète, 20 g de miel, 20 g de chocolat en poudre",
+      "kcal": 845,
+      "p": 34,
+      "c": 112,
+      "f": 28
     }
   ]
 }
