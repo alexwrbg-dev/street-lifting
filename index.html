@@ -484,7 +484,7 @@ function vacSession(dow, w, date) {
       X('Extension triceps poulie', '3 × 12')] };
     case 2: return { t: 'PULL lourd', place: '🏋️ Salle', c: 'var(--pull)', items: [
       Object.assign(P('mu', 'mu'), { n: 'Muscle-up lesté', d: 'En premier, frais. Singles propres, repos 3 min.' }),
-      Object.assign(P('tractions', 'heavy'), { n: 'Tractions lestées — LOURD', d: hd }),
+      X('Tractions au poids du corps — force', '5 × 6–8', 'Strictes, bras tendus en bas, menton au-dessus de la barre. 2 reps de marge, repos 2–3 min. Quand tu fais 5 × 8 facilement, ajoute 1–2 reps par série.'),
       X('Rowing machine avec appui poitrine', '4 × 8–10', 'Poitrine collée au coussin, pas d’élan. Tire les coudes vers les hanches et serre les omoplates 1 s.'),
       X('Tirage horizontal à la poulie', '3 × 10–12'),
       X('Face pulls', '3 × 15'),
@@ -509,7 +509,7 @@ function vacSession(dow, w, date) {
       X('Barre au front', '3 × 10'),
       X('Élévations latérales haltères', '5 × 15', 'Lent et contrôlé, pas d’élan. Monte jusqu’à hauteur d’épaule.')] };
     case 6: return { t: 'PULL volume (physique)', place: '🏋️ Salle', c: 'var(--pull)', items: [
-      Object.assign(P('tractions', 'vol'), { n: 'Tractions lestées — volume', d: 'Jusqu’à la poitrine, aucune rep à l’échec.' }),
+      X('Tractions au poids du corps — volume', '4 × 8–10', 'Jusqu’à la poitrine si possible, aucune rep à l’échec. Repos 2 min.'),
       X('Tirage vertical prise large', '4 × 10–12', 'Pour la largeur du dos.'),
       X('Rowing à la machine', '3 × 10', 'Un bras à la fois si la machine le permet (3 × 10 / bras). Poitrine collée au coussin, coudes vers les hanches, serre les omoplates 1 s.'),
       X('Shrugs (haltères ou barre)', '3 × 12', 'Monte les épaules vers les oreilles, tiens 1 s en haut, redescends lentement. Ne roule pas les épaules. Départ : 20–24 kg par main ou ~60 kg à la barre.'),
@@ -556,7 +556,7 @@ function newSession(dow, w, date) {
     case 5: return {
       t: 'Dips lourd + Tractions volume', place: '🏋️ Salle', c: 'var(--push)', items: [
         Object.assign(P('dips', 'heavy'), { n: 'Dips lestés — LOURD', d: hd }),
-        Object.assign(P('tractions', 'vol'), { n: 'Tractions lestées — volume', d: 'Jusqu’à la poitrine, aucune rep à l’échec.' }),
+        { n: 'Tractions au poids du corps — volume', d: 'Jusqu’à la poitrine si possible, aucune rep à l’échec. Repos 2 min.', rx: { b: '4 × 8–10', s: '' } },
         { n: 'Dips avec pause de 2 s en bas', d: 'Au poids du corps ou très léger.', rx: { b: '2 × 5', s: '' } },
         { n: 'Rowing barre', rx: { b: '4 × 8', s: '' } },
         { n: 'Curl haltères', rx: { b: '3 × 10', s: '' } }
@@ -576,7 +576,7 @@ function newSession(dow, w, date) {
     case 0: return {
       t: 'Muscle-up + Tractions lourd', place: '🏋️ Salle', c: 'var(--pull)', items: [
         Object.assign(P('mu', 'mu'), { n: 'Muscle-up lesté', d: 'En premier, tant que tu es frais : singles propres, repos 3 min. Si tu kippes fort, c’est « Raté ».' }),
-        Object.assign(P('tractions', 'heavy'), { n: 'Tractions lestées — LOURD', d: hd }),
+        { n: 'Tractions au poids du corps — force', d: 'Strictes, bras tendus en bas, menton au-dessus de la barre. 2 reps de marge, repos 2–3 min. Quand tu fais 5 × 8 facilement, ajoute 1–2 reps par série.', rx: { b: '5 × 6–8', s: '' } },
         { n: 'Rowing haltère', rx: { b: '3 × 10/bras', s: '' } },
         { n: 'Face pulls', rx: { b: '3 × 12', s: '' } },
         { n: 'Curl incliné', rx: { b: '3 × 10', s: '' } }
