@@ -1116,6 +1116,17 @@
       "p": 5,
       "c": 56,
       "f": 1
+    },
+    {
+      "id": "2026-12-29-pois",
+      "d": "2026-12-29",
+      "t": "20:45",
+      "name": "Petits pois-carottes",
+      "items": "100 g de petits pois-carottes",
+      "kcal": 70,
+      "p": 4,
+      "c": 11,
+      "f": 1
     }
   ]
 }
