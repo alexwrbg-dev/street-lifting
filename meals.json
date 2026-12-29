@@ -1094,6 +1094,17 @@
       "p": 48,
       "c": 25,
       "f": 9
+    },
+    {
+      "id": "2026-12-29-dej",
+      "d": "2026-12-29",
+      "t": "13:24",
+      "name": "Déjeuner",
+      "items": "500 g de pâtes bolognaise (viande hachée, sauce tomate) + 20 g de pecorino",
+      "kcal": 880,
+      "p": 45,
+      "c": 100,
+      "f": 33
     }
   ]
 }
