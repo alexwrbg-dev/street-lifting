@@ -1149,6 +1149,28 @@
       "p": 6,
       "c": 40,
       "f": 17
+    },
+    {
+      "id": "2026-12-29-bol",
+      "d": "2026-12-29",
+      "t": "23:26",
+      "name": "Bol du soir",
+      "items": "100 g de flocons d'avoine, 25 g de chocolat en poudre, 500 ml de lait demi-écrémé",
+      "kcal": 700,
+      "p": 31,
+      "c": 103,
+      "f": 16
+    },
+    {
+      "id": "2026-12-29-galettes",
+      "d": "2026-12-29",
+      "t": "23:26",
+      "name": "Galettes de riz",
+      "items": "3 galettes de riz au chocolat (83 kcal chacune)",
+      "kcal": 249,
+      "p": 3,
+      "c": 32,
+      "f": 12
     }
   ]
 }
