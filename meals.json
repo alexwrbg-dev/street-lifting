@@ -1138,6 +1138,17 @@
       "p": 7,
       "c": 0,
       "f": 9
+    },
+    {
+      "id": "2026-12-29-dessert",
+      "d": "2026-12-29",
+      "t": "21:08",
+      "name": "Dessert",
+      "items": "1 mini Mars, 6 petits toasts grillés au beurre (~30 g de toasts + ~15 g de beurre)",
+      "kcal": 330,
+      "p": 4,
+      "c": 35,
+      "f": 19
     }
   ]
 }
