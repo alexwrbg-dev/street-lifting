@@ -1072,6 +1072,28 @@
       "p": 34,
       "c": 112,
       "f": 28
+    },
+    {
+      "id": "2026-12-29-amandes",
+      "d": "2026-12-29",
+      "t": "11:08",
+      "name": "Amandes",
+      "items": "40 g d'amandes",
+      "kcal": 232,
+      "p": 8,
+      "c": 3,
+      "f": 20
+    },
+    {
+      "id": "2026-12-29-shaker",
+      "d": "2026-12-29",
+      "t": "11:08",
+      "name": "Shaker",
+      "items": "454 ml lait demi-écrémé, 40 g whey, 3 g créatine",
+      "kcal": 370,
+      "p": 48,
+      "c": 25,
+      "f": 9
     }
   ]
 }
