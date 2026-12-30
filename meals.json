@@ -1281,6 +1281,17 @@
       "p": 43,
       "c": 13,
       "f": 51
+    },
+    {
+      "id": "2026-12-30-lindt2",
+      "d": "2026-12-30",
+      "t": "22:52",
+      "name": "Chocolats Lindt",
+      "items": "2 chocolats Lindt (type Lindor)",
+      "kcal": 150,
+      "p": 1,
+      "c": 10,
+      "f": 12
     }
   ]
 }
