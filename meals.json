@@ -1204,6 +1204,17 @@
       "p": 44,
       "c": 147,
       "f": 27
+    },
+    {
+      "id": "2026-12-30-karaage",
+      "d": "2026-12-30",
+      "t": "13:00",
+      "name": "Karaage",
+      "items": "Assiette de karaage (~150 g de poulet frit) + sauce chili douce (~20 g)",
+      "kcal": 440,
+      "p": 27,
+      "c": 22,
+      "f": 26
     }
   ]
 }
