@@ -1193,6 +1193,17 @@
       "p": 10,
       "c": 4,
       "f": 25
+    },
+    {
+      "id": "2026-12-30-dej",
+      "d": "2026-12-30",
+      "t": "12:36",
+      "name": "Déjeuner (japonais)",
+      "items": "1 soupe miso, 1 petit bol de chirashi saumon, 12 california saumon-avocat, 6 maki saumon",
+      "kcal": 1040,
+      "p": 44,
+      "c": 147,
+      "f": 27
     }
   ]
 }
