@@ -1270,6 +1270,17 @@
       "p": 2,
       "c": 26,
       "f": 10
+    },
+    {
+      "id": "2026-12-30-raclette",
+      "d": "2026-12-30",
+      "t": "21:54",
+      "name": "Raclette",
+      "items": "2 tranches de fromage à raclette nature (~60 g), 70 g de pommes de terre",
+      "kcal": 270,
+      "p": 15,
+      "c": 13,
+      "f": 17
     }
   ]
 }
