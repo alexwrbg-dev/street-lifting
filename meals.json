@@ -1248,6 +1248,28 @@
       "p": 35,
       "c": 10,
       "f": 9
+    },
+    {
+      "id": "2026-12-30-lindt",
+      "d": "2026-12-30",
+      "t": "21:28",
+      "name": "Chocolats Lindt",
+      "items": "3 chocolats Lindt (type Lindor, ~12,5 g chacun)",
+      "kcal": 225,
+      "p": 2,
+      "c": 15,
+      "f": 18
+    },
+    {
+      "id": "2026-12-30-twix",
+      "d": "2026-12-30",
+      "t": "21:28",
+      "name": "Twix",
+      "items": "40 g de Twix (493 kcal/100 g)",
+      "kcal": 197,
+      "p": 2,
+      "c": 26,
+      "f": 10
     }
   ]
 }
