@@ -1226,6 +1226,17 @@
       "p": 17,
       "c": 66,
       "f": 15
+    },
+    {
+      "id": "2026-12-30-nougat",
+      "d": "2026-12-30",
+      "t": "13:58",
+      "name": "Nougat chinois",
+      "items": "5 morceaux de nougat sésame-cacahuète (~75 g)",
+      "kcal": 360,
+      "p": 9,
+      "c": 45,
+      "f": 17
     }
   ]
 }
