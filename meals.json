@@ -1237,6 +1237,17 @@
       "p": 9,
       "c": 45,
       "f": 17
+    },
+    {
+      "id": "2026-12-30-yakitori",
+      "d": "2026-12-30",
+      "t": "14:07",
+      "name": "Brochettes de poulet",
+      "items": "5 petites brochettes de poulet (yakitori)",
+      "kcal": 275,
+      "p": 35,
+      "c": 10,
+      "f": 9
     }
   ]
 }
