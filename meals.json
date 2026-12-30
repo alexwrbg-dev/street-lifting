@@ -1215,6 +1215,17 @@
       "p": 27,
       "c": 22,
       "f": 26
+    },
+    {
+      "id": "2026-12-30-california2",
+      "d": "2026-12-30",
+      "t": "13:02",
+      "name": "California (2e tournée)",
+      "items": "12 california saumon-avocat",
+      "kcal": 480,
+      "p": 17,
+      "c": 66,
+      "f": 15
     }
   ]
 }
