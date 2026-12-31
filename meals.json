@@ -1303,6 +1303,17 @@
       "p": 40,
       "c": 158,
       "f": 30
+    },
+    {
+      "id": "2026-12-31-croques",
+      "d": "2026-12-31",
+      "t": "17:42",
+      "name": "Croque-monsieur",
+      "items": "2 croque-monsieur (chacun : 2 tranches de pain de mie, 2 tranches d'emmental, 1 tranche de jambon)",
+      "kcal": 670,
+      "p": 48,
+      "c": 52,
+      "f": 31
     }
   ]
 }
