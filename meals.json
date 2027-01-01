@@ -1369,6 +1369,17 @@
       "p": 1,
       "c": 27,
       "f": 0
+    },
+    {
+      "id": "2027-01-01-cruesli2",
+      "d": "2027-01-01",
+      "t": "16:49",
+      "name": "Goûter (crunchy)",
+      "items": "150 g de crunchy aux carrés de chocolat, 500 ml de lait demi-écrémé",
+      "kcal": 920,
+      "p": 31,
+      "c": 117,
+      "f": 35
     }
   ]
 }
