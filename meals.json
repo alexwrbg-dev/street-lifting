@@ -1347,6 +1347,17 @@
       "p": 26,
       "c": 86,
       "f": 26
+    },
+    {
+      "id": "2027-01-01-choco",
+      "d": "2027-01-01",
+      "t": "13:04",
+      "name": "Chocolat chaud",
+      "items": "300 ml de chocolat chaud (lait demi-écrémé + ~20 g de chocolat en poudre) + chantilly (~20 g)",
+      "kcal": 270,
+      "p": 10,
+      "c": 33,
+      "f": 10
     }
   ]
 }
