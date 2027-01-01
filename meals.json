@@ -1336,6 +1336,17 @@
       "p": 22,
       "c": 27,
       "f": 20
+    },
+    {
+      "id": "2027-01-01-cruesli",
+      "d": "2027-01-01",
+      "t": "12:36",
+      "name": "Bol de crunchy",
+      "items": "100 g de crunchy aux carrés de chocolat, 500 ml de lait demi-écrémé",
+      "kcal": 690,
+      "p": 26,
+      "c": 86,
+      "f": 26
     }
   ]
 }
