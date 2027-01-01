@@ -1325,6 +1325,17 @@
       "p": 1,
       "c": 27,
       "f": 0
+    },
+    {
+      "id": "2027-01-01-eggmuffin",
+      "d": "2027-01-01",
+      "t": "12:25",
+      "name": "Egg muffin",
+      "items": "Muffin anglais, 2 tranches de cheddar, 1 tranche de bacon, 1 œuf",
+      "kcal": 385,
+      "p": 22,
+      "c": 27,
+      "f": 20
     }
   ]
 }
