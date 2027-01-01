@@ -1380,6 +1380,17 @@
       "p": 31,
       "c": 117,
       "f": 35
+    },
+    {
+      "id": "2027-01-01-preseance",
+      "d": "2027-01-01",
+      "t": "20:28",
+      "name": "Avant séance",
+      "items": "107 g de crunchy aux carrés de chocolat, 450 ml de lait demi-écrémé",
+      "kcal": 699,
+      "p": 25,
+      "c": 88,
+      "f": 26
     }
   ]
 }
