@@ -1391,6 +1391,17 @@
       "p": 25,
       "c": 88,
       "f": 26
+    },
+    {
+      "id": "2027-01-01-apres",
+      "d": "2027-01-01",
+      "t": "23:59",
+      "name": "Après séance",
+      "items": "150 g de crunchy aux carrés de chocolat, 500 ml de lait demi-écrémé, 1 banane, 70 g d'amandes",
+      "kcal": 1431,
+      "p": 46,
+      "c": 150,
+      "f": 70
     }
   ]
 }
