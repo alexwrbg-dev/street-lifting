@@ -1435,6 +1435,28 @@
       "p": 37,
       "c": 21,
       "f": 7
+    },
+    {
+      "id": "2027-01-02-eggmuffin",
+      "d": "2027-01-02",
+      "t": "13:49",
+      "name": "Egg muffin",
+      "items": "Muffin anglais, 2 tranches de cheddar, 1 tranche de bacon, 1 œuf",
+      "kcal": 385,
+      "p": 22,
+      "c": 27,
+      "f": 20
+    },
+    {
+      "id": "2027-01-02-choco",
+      "d": "2027-01-02",
+      "t": "13:49",
+      "name": "Chocolat chaud",
+      "items": "100 ml de chocolat chaud (lait demi-écrémé + ~8 g de chocolat en poudre)",
+      "kcal": 75,
+      "p": 3,
+      "c": 10,
+      "f": 2
     }
   ]
 }
