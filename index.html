@@ -276,6 +276,8 @@ function norm(s) {
   out.meals = (s.meals && typeof s.meals === 'object') ? s.meals : {};
   out.abs = (s.abs && typeof s.abs === 'object') ? s.abs : {};
   out.am = (s.am && typeof s.am === 'object') ? s.am : {};
+  out.seeded = (s.seeded && typeof s.seeded === 'object') ? s.seeded : {};
+  out.lastBackup = s.lastBackup || null;
   if (!(s.v >= 2)) { // mise à jour v2 : squat 1RM 100 kg, muscle-up propre à +1,25 kg
     const t = todayISO();
     out.rec.squat = out.rec.squat.concat([{ d: t, kg: 100, reps: 1, rir: 0 }]);
@@ -747,9 +749,11 @@ function weekLabel(date) {
 
 /* ============ TODAY ============ */
 function renderToday() {
+  const _bk = daysSince(S.lastBackup);
   const w = weekOf(viewDate), s = getSession(viewDate), isToday = viewDate === todayISO();
   header(weekLabel(viewDate), isToday ? 'Aujourd’hui' : DNAME[parse(viewDate).getDay()]);
   let h = `<div class="dnav"><button id="prev">‹</button><div class="mid"><b>${nice(viewDate)}</b><span>${isToday ? 'Aujourd’hui' : '<a href="#" id="goToday" style="color:var(--acc2)">Revenir à aujourd’hui</a>'}</span></div><button id="next">›</button></div>`;
+  if (isToday && (_bk === null || _bk >= 7)) h += `<div class="card" style="--c:var(--acc2);padding:12px 14px"><div class="small">💾 ${_bk === null ? 'Tu n’as pas encore de sauvegarde' : 'Dernière sauvegarde il y a ' + _bk + ' jours'}. <a href="#" id="goBk" style="color:var(--acc2)">Sauvegarder maintenant</a></div></div>`;
   h += amHTML(viewDate);
   h += absHTML(viewDate);
   if (!s) {
@@ -790,6 +794,7 @@ function renderToday() {
   }
   h += calendarHTML();
   $('#view').innerHTML = h;
+  { const g = $('#goBk'); if (g) g.onclick = e => { e.preventDefault(); document.querySelector('.tabs button[data-tab="rec"]').click(); }; }
   $('#prev').onclick = () => { viewDate = addDays(viewDate, -1); render(); };
   $('#next').onclick = () => { viewDate = addDays(viewDate, 1); render(); };
   const gt = $('#goToday'); if (gt) gt.onclick = e => { e.preventDefault(); viewDate = todayISO(); render(); };
@@ -938,9 +943,65 @@ function histHTML(k, arr) {
   return `<details style="margin-top:8px"><summary class="small muted" style="cursor:pointer">Historique (${a.length})</summary><div class="hist">` +
     a.map(r => `<div class="h"><span>${short(r.d)}</span><span>${recLine(k, r)}</span><button class="x${armed === k + r.d + (r.kg ?? r.sec ?? r.reps) ? ' arm' : ''}" data-del="${k}|${r.d}|${r.kg ?? ''}|${r.reps ?? ''}|${r.sec ?? ''}">${armed === k + r.d + (r.kg ?? r.sec ?? r.reps) ? 'Supprimer ?' : '✕'}</button></div>`).join('') + `</div></details>`;
 }
+/* ============ sauvegarde fichier ============ */
+function daysSince(iso) { if (!iso) return null; return Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); }
+function backupCardHTML() {
+  const n = daysSince(S.lastBackup);
+  const st = n === null ? '<span style="color:var(--danger,#ff5a5f)">Aucune sauvegarde pour l’instant</span>'
+    : n === 0 ? 'Dernière sauvegarde : aujourd’hui' : `Dernière sauvegarde : il y a ${n} jour${n > 1 ? 's' : ''}`;
+  return `<div class="card" style="--c:var(--acc2)"><h3>💾 Sauvegarde</h3>
+  <p class="small muted" style="margin:0 0 10px;line-height:1.5">Tes séances et records sont stockés dans ce navigateur. Si tu effaces les « cookies et données des sites », tout part. Sauvegarde dans un fichier 1 fois par semaine.</p>
+  <div class="small" style="margin-bottom:10px">${st}</div>
+  <div class="grid2"><button class="btn pri" id="bkSave">Sauvegarder</button><button class="btn" id="bkLoad">Restaurer</button></div>
+  <input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none"></div>`;
+}
+function bindBackup() {
+  const sv = $('#bkSave'), ld = $('#bkLoad'), fi = $('#bkFile');
+  if (!sv) return;
+  sv.onclick = async () => {
+    S.lastBackup = new Date().toISOString();
+    const txt = JSON.stringify(S), name = 'street-lifting-sauvegarde-' + todayISO() + '.json';
+    let ok = false;
+    try {
+      const f = new File([txt], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Sauvegarde Street Lifting' }); ok = true; }
+    } catch (e) { if (e && e.name === 'AbortError') { S.lastBackup = null; return; } }
+    if (!ok) {
+      const u = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+      const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 4000);
+    }
+    persist(); toast('Sauvegarde créée 💾'); render();
+  };
+  ld.onclick = () => fi.click();
+  fi.onchange = async () => {
+    const f = fi.files && fi.files[0]; if (!f) return;
+    try {
+      const o = JSON.parse(await f.text());
+      if (!o || typeof o !== 'object' || !o.rec) throw 0;
+      S = norm(o); persist(); toast('Données restaurées ✅'); render();
+    } catch (e) { toast('Fichier de sauvegarde invalide'); }
+    fi.value = '';
+  };
+}
+/* poids ajoutés par Claude dans meals.json (clé "bw") : fusionnés une seule fois */
+function mergeSeedBW(list) {
+  if (!Array.isArray(list)) return false;
+  let ch = false; S.seeded = S.seeded || {};
+  for (const r of list) {
+    if (!r || !r.d || !(+r.kg > 0)) continue;
+    const key = 'bw|' + r.d + '|' + r.kg;
+    if (S.seeded[key]) continue;
+    S.seeded[key] = 1;
+    S.bw = S.bw.filter(x => x.d !== r.d); S.bw.push({ d: r.d, kg: +r.kg });
+    ch = true;
+  }
+  return ch;
+}
 function renderRec() {
   header('Tes perfs', 'Records');
   let h = `<button class="btn pri full" id="addRec" style="margin-bottom:14px;padding:15px">＋ Ajouter un record</button>`;
+  h += backupCardHTML();
   for (const k in LIFTS) {
     const L = LIFTS[k], r = latest(k), x = tm(k), ea = x ? x.e - x.bw : null, sg = L.bw ? '+' : '';
     const goalPct = L.goal && ea !== null ? Math.max(2, Math.min(100, ea / L.goal * 100)) : null;
@@ -969,6 +1030,7 @@ function renderRec() {
   <p class="small muted" style="line-height:1.5;margin:12px 0 0">Tes données sont enregistrées sur ce téléphone uniquement. Fais « Copier sauvegarde » de temps en temps et colle le texte dans tes notes : c'est ta copie de secours. « Importer » permet de la restaurer.</p></div>`;
   $('#view').innerHTML = h;
   $('#addRec').onclick = () => openRec('dips');
+  bindBackup();
   document.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => openRec(b.dataset.rec));
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     const [k, d, kg, reps, sec] = b.dataset.del.split('|');
@@ -1164,6 +1226,7 @@ async function loadMeals() {
     if (!r.ok) throw 0;
     const d = await r.json();
     if (d && Array.isArray(d.meals)) { MEALS = d; mealsAt = Date.now(); mealsErr = false; try { localStorage.setItem('sl12_meals', JSON.stringify({ data: d, at: mealsAt })); } catch (e) {} }
+    if (d && mergeSeedBW(d.bw)) { persist(); render(); }
   } catch (e) { mealsErr = true; }
   mealsBusy = false;
   if (tab === 'food') render();
