@@ -1463,11 +1463,11 @@
       "d": "2027-01-02",
       "t": "17:06",
       "name": "Pancake Nutella",
-      "items": "1 pancake (~45 g) + Nutella (~20 g)",
-      "kcal": 210,
-      "p": 4,
-      "c": 27,
-      "f": 10
+      "items": "1 pancake (20 g) + 10 g de Nutella",
+      "kcal": 100,
+      "p": 2,
+      "c": 13,
+      "f": 4
     }
   ],
   "bw": [
